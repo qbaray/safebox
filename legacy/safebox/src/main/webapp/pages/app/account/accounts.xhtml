@@ -1,0 +1,242 @@
+<ui:composition template="/WEB-INF/templates/mainapptemplate.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">               
+    
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{accountController.initializeForm()}" />		    
+	</f:metadata>
+    
+    <ui:define name="main_app">    	    	   	
+    	<h:form id="frmAccounts">    		
+    		<p:panel styleClass="panel-page-container">
+    		 <f:facet name="header">
+    		 	Accounts  		 	
+    		 </f:facet>
+    		 <div>
+    		 	<div class="tool-items-container">
+    		 		<table style="width: 100%;">
+    		 			<tr>  
+    		 				<td class="hidden-xs">
+    		 					<p:inputText id="globalFilter-outside" 					            			
+					            			 placeholder="Serach"
+					            			 onkeyup="onDataTableFilterKeyUp(this, 'frmAccounts:accounts:globalFilter')" />
+    		 				</td>  		 				
+    		 				<td align="right" style="padding-right: 8px">
+    		 					<commUI:selectoption id="statusOptions"						 									 
+					 								  selectOption="#{accountForm.statusOptions}"
+					 								  converter="statusOptionConverter"
+					 								  width="120px">
+                                				 	         
+									<p:ajax event="change" 
+	 								 		 oncomplete="clearDataTableFilter('frmAccounts:statusOptions', 'frmAccounts:accounts:globalFilter')" 
+	 								 		 listener="#{accountController.refresh}" update=":frmAccounts:accounts :frmAccounts:globalFilter-outside :frmAccounts:btnAdd" />		 												 					                              				 	        
+                                				 	         
+					 			</commUI:selectoption>    		 					    		 					
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton id="btnAdd" icon="#{appIcons.NEW.icon}"
+    		 						 title="New Account"
+    		 						 actionListener="#{accountController.onNew}"
+    		 						 update=":frm-main-dlg"
+    		 						 disabled="#{not accountForm.addEnabled}"
+    		 						 styleClass="tool-item" />
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton icon="#{appIcons.REFRESH.icon}"
+    		 						 actionListener="#{accountController.refresh}"
+    		 						 update="accounts"
+    		 						 title="Refresh"
+    		 						 styleClass="tool-item" /> 
+    		 				</td>
+    		 			</tr>
+    		 		</table>    		 		 		 							 				
+    		 	</div>
+    		 	<div style="padding-top: 8px ">    		
+    		 		<p:dataTable id="accounts"
+    		 					 widgetVar="wdgAccounts"
+    		 					  value="#{accountForm.listAccounts}"
+    		 					  var="account"
+    		 					  selectionMode="single"
+    		 					  selection="#{accountForm.selectedAccount}"
+    		 					  rowKey="#{account.id}"
+    		 					  styleClass="app-datatable"
+    		 					  paginator="true"
+    		 					  paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         		  rowsPerPageTemplate="10,20,40"
+                         		  rows="#{dataTableSettings.STARTROWS.value}"
+    		 					  emptyMessage="No Accounts entered yet"
+    		 					  filteredValue="#{accountForm.filteredAccounts}"
+    		 					  rowIndexVar="rowIndex">   
+    		 					  
+    		 			<f:facet name="header">    		
+    		 				<div style="text-align: right; padding-bottom: 4px"> 				
+					            <p:inputText id="globalFilter" 
+					            			 onkeyup="PF('wdgAccounts').filter()"
+					            			 placeholder="Serach"
+					            			 style="width: 1px!important;visibility: hidden!important;" />
+				            </div>			 
+				        </f:facet>		   		 					      		 				 
+    		 					      		 	
+    		 			<p:ajax event="filter" ignoreAutoUpdate="true" />	
+    		 			
+    		 			<p:column style="width:32px" styleClass="visible-xs visible-sm">
+				            <p:rowToggler />
+				        </p:column>		      		 	
+    		 					      		 					 
+    		 			<p:column headerText="Account" styleClass="col-default col-width-100"
+    		 					  sortBy="#{account.name}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{account.name}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{account.name}" 
+    		 							   styleClass="cell-default" 
+    		 							   style="color: #{accountController.resolveFieldColor(rowIndex)}" />
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Type" styleClass="col-default col-width-40"
+    		 					  sortBy="#{account.accountType.type}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{account.accountType.type}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{account.accountType.type}" 
+    		 							   styleClass="cell-default" 
+    		 							   style="color: #{accountController.resolveFieldColor(rowIndex)}" />
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Floor Balance" 
+    		 					  styleClass="col-default col-width-30 hidden-xs hidden-sm"
+    		 					  sortBy="#{account.floorBalance}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{account.floorBalance}"
+    		 					  filterStyle="display:none; visibility:hidden;">    		 					 
+    		 				<p:outputLabel value="#{account.floorBalance}" 
+    		 							   styleClass="cell-right" 
+    		 							   style="color: #{accountController.resolveFieldColor(rowIndex)}" >
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+    		 				</p:outputLabel>
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Real Balance" 
+    		 					  styleClass="col-default col-width-30 hidden-xs hidden-sm"
+    		 					  sortBy="#{account.realBalance}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{account.realBalance}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{account.realBalance}" 
+    		 							   styleClass="cell-right" 
+    		 							   style="color: #{accountController.resolveFieldColor(rowIndex)}" >
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+    		 				</p:outputLabel>
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Av. Balance" styleClass="col-default col-width-30 hidden-xs"
+    		 					  sortBy="#{account.availableBalance}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{account.availableBalance}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{account.availableBalance}" 
+    		 							   styleClass="cell-right" 
+    		 							   style="color: #{accountController.resolveFieldColor(rowIndex)}" >
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+    		 				</p:outputLabel>
+    		 			</p:column>
+    		 			    		 			   		 		
+    		 			<p:column width="50" styleClass="col-center">
+    		 				<div>
+	    		 				<p:menuButton value="" styleClass="menu-cell-buttons" >
+	    		 					<p:menuitem value="Edit Account" 
+	    		 								icon="#{appIcons.EDIT.icon}" 
+	    		 								actionListener="#{accountController.onEdit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		rendered="#{accountForm.statusOptions.selectedValue eq statusOption.CURRENT}"
+    		 							   		styleClass="cell-menuitem" />
+	    		 					<p:menuitem value="Inactivate Account" 
+	    		 								icon="#{appIcons.DELETE.icon}" 
+	    		 								rendered="#{accountForm.statusOptions.selectedValue eq statusOption.CURRENT}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{accountController.onDelete(rowIndex)}"
+    		 							   		update=":frmAccounts:accounts"
+    		 							   		oncomplete="PF('wdgAccounts').filter();">
+    		 							<p:confirm header="Inactivate Account" message="Confirm mark this Account as inactive?" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+	    		 					<p:menuitem value="Recover Account" 
+	    		 								icon="#{appIcons.RECOVER.icon}" 
+	    		 								rendered="#{accountForm.statusOptions.selectedValue eq statusOption.DELETED}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{accountController.onRecover(rowIndex)}"
+    		 							   		update=":frmAccounts:accounts"
+    		 							   		oncomplete="PF('wdgAccounts').filter();">
+    		 							   <p:confirm header="Recover Category" message="Confirm recover this Account?" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+							        <p:menuitem value="View Audit" icon="#{appIcons.AUDIT.icon}"
+							        			actionListener="#{accountController.openAudit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		styleClass="cell-menuitem" />						        
+							    </p:menuButton>
+							</div>        		 				
+    		 			</p:column>  
+    		 			
+    		 			<p:rowExpansion>
+    		 				<div class="container-fluid">
+    		 					<div class="row">
+    		 						<div class="col-xs-6">
+    		 							<span style="padding-right: 4px"><p:outputLabel value="Floor Balance:" style="font-weight: bold" /></span>
+					           			<p:inputText value="#{account.floorBalance}" >
+			    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+			    		 				</p:inputText>
+    		 						</div>
+    		 						<div class="col-xs-6">
+    		 							<span style="padding-right: 4px"><p:outputLabel value="Real Balance:" style="font-weight: bold" /></span>
+					           			<p:inputText value="#{account.realBalance}" >
+			    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+			    		 				</p:inputText>
+    		 						</div>
+    		 					</div>
+    		 					<div class="row">
+    		 						<div class="col-xs-6">
+    		 							<span style="padding-right: 4px"><p:outputLabel value="Available Balance:" style="font-weight: bold" /></span>
+					           			<p:inputText value="#{account.availableBalance}" >
+			    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+			    		 				</p:inputText>
+    		 						</div> 
+    		 						<div class="col-xs-6" style="display: #{account.accountLimit>0?'block':'none'}">
+    		 							<span style="padding-right: 4px"><p:outputLabel value="Account Limit:" style="font-weight: bold" /></span>
+					           			<p:inputText value="#{account.accountLimit}" >
+			    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+			    		 				</p:inputText>
+    		 						</div>    		 						
+    		 					</div>
+    		 					<div class="row">    		 					
+    		 						<div class="col-xs-6" style="display: #{account.accountLimit>0?'block':'none'}">
+    		 							<span style="padding-right: 4px">
+    		 								<p:outputLabel value="Used:" style="font-weight: bold" />    		 							
+    		 							</span>
+    		 							 <div class="progress" style="border: solid 1pt #CCCCCC">
+										  <div class="progress-bar" role="progressbar" aria-valuenow="#{account.usedPercentage}"
+										  	   aria-valuemin="0" aria-valuemax="100" style="width:#{account.usedPercentage}%">
+										    <p:outputLabel value="#{accountController.resolveUsedPercValue(account.usedPercentage)}" 
+										    				style="color: #{account.usedPercentage > 10?'#FFFFFF':'#888888'}" />										    	
+										  </div>
+										</div>					           				           		
+    		 						</div>    		 						
+    		 					</div>
+    		 				</div>		           			
+		           		</p:rowExpansion>
+           		  		 			    		 			
+    		 		</p:dataTable>
+    		 		<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+    		 			<div style="text-align: center">
+    		 				<p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes button-primary" icon="#{appIcons.OK.icon}"/>
+				        	<p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no button-cancel" icon="#{appIcons.CANCEL.icon}" />
+    		 			</div>				        
+				    </p:confirmDialog>
+    		 	</div>
+    		 </div>	
+    		</p:panel>
+    	</h:form>        	    	   
+    </ui:define>    
+</ui:composition>

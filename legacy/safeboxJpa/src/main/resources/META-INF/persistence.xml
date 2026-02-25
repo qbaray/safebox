@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.1" xmlns="http://xmlns.jcp.org/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+	<persistence-unit name="safeboxJpa" transaction-type="JTA">
+	    <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+	    <jta-data-source>safeboxResource</jta-data-source>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.Account</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.AccountGroup</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.AccountType</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.AuditInsert</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.AuditMaster</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.BaseTransCategory</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.BillDetail</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.BillPayHistory</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.Billing</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.BugReport</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.CategoryAccountType</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.Person</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.PlanningAccount</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.PlanningSetup</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.SequenceId</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.Transaction</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.TransactionCategory</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.TransactionDescription</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.User</class>
+	    <class>com.safeboxJpa.safeboxJpa.model.jpa.comm.AbstractModel</class>	    	   
+		<exclude-unlisted-classes>true</exclude-unlisted-classes>
+		<properties>                   
+		    <property name="eclipselink.target-database" value="MySQL4"/>
+		    <property name="eclipselink.logging.level" value="FINE"/>   
+		    <property name="eclipselink.jpa.uppercase-column-names" value="true"/>  
+		    <property name="eclipselink.logging.parameters" value="true"/>
+		    <property name="eclipselink.session.customizer" value="com.safeboxJpa.safeboxJpa.model.jpa.queryListener.QueryListener"/>      
+        </properties>
+	</persistence-unit>
+</persistence>

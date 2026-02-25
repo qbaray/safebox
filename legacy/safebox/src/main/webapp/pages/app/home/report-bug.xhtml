@@ -1,0 +1,54 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">      	 	    
+    
+    <div class="container-fluid">
+    	<div class="row">
+	    	<div class="col-xs-12 col-sm-12 col-md-6">
+	    		<div class="field-container-v">
+			 		<div class="label">Bug / Feature</div>
+			 		<div class="field">
+			 			<commUI:selectoption id="bugFeatureOption"						 									 
+		 								  	  selectOption="#{bugReportForm.bugReportOptions}"
+		 								      converter="bugReportOptionConverter" />								 													 					 										 							
+			 		</div>							 		
+			 	</div>			 	
+	    	</div>
+	    	<div class="col-xs-12">
+	    		<div class="field-container-v">
+			 		<div class="label">Subject</div>
+			 		<div class="field">
+			 			<p:inputText id="subject"
+			 						 value="#{bugReportForm.subject}" />								 													 					 										 							
+			 		</div>							 		
+			 	</div>
+	    	</div>
+	    	<div class="col-xs-12">
+	    		<div class="field-container-v">
+			 		<div class="label">Description</div>
+			 		<div class="field">			 	
+			 			<p:inputTextarea id="description"
+			 						 value="#{bugReportForm.message}" />								 													 					 										 							
+			 		</div>							 		
+			 	</div>
+	    	</div>
+    	</div>
+    </div>
+        	
+ 	<div class="dlg-buttons-pane" style="text-align: right; width: 100%; padding-bottom: 4px">
+ 		<p:commandButton value="Save" 
+						 styleClass="button-primary"
+						 icon="#{appIcons.OK.icon}"
+     					 actionListener="#{bugReportController.save}"     					
+     					 oncomplete="if(args.addOk){ closeDialog();}" />
+  		<p:commandButton value="Cancel"
+							 immediate="true"
+							 oncomplete="closeDialog();"	 
+							 styleClass="button-cancel"
+							 icon="#{appIcons.CANCEL.icon}" />
+ 	</div>       		        	
+ </ui:composition>
+   

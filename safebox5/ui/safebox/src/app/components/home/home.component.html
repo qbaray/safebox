@@ -1,0 +1,27 @@
+<div>
+    <div class="home-menu-bar">
+        <menu-bar></menu-bar>        
+    </div>
+    <div style="display: flex; width: 100%; padding-right: 12px;">
+        <div class="home-left-nav">                        
+            <div>
+                <left-nav-menu></left-nav-menu>
+            </div>
+        </div>
+        <div class="pages-content">            
+            <div class="page-tile-container">
+                {{childPageTitle}}
+            </div>            
+
+            <div style="padding-top: 8px;" *ngIf="isOverlappedContainierShown">
+                <p-panel header="Title" [toggleable]="true">
+                    filter fields
+                </p-panel>
+            </div>
+
+            <main [@routeAnimations]="outlet.isActivated ? outlet.activatedRoute : ''" style="padding-top: 8px;">
+                <router-outlet #outlet="outlet" (activate)="componentAdded($event)"></router-outlet>                
+            </main>            
+        </div>
+    </div>
+</div>

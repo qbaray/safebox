@@ -1,0 +1,101 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">
+
+	<div class="container-fluid">
+		<div class="row">			
+			<div class="col-xs-12 col-sm-6">
+				<div class="field-container-v">
+			 		<div class="label">To Date<span class="field-required">*</span></div>
+			 		<div class="field">
+			 			<commUI:dateselection id="planningToDate"
+				 							   value="#{editPlanningForm.toDate}" 
+						 					   required="true"
+						 					   requiredMessage="To Date is required" >
+						 					   
+							<p:ajax event="dateSelect"    		 							   
+	                                listener="#{editPlanningController.generatePlanningName}"
+	 		 						update=":frmCreatePlaning:txtPlanningName" />
+ 		 						 		
+	                        <p:ajax event="change"    		 							   
+	                                listener="#{editPlanningController.generatePlanningName}"
+	 		 						update=":frmCreatePlaning:txtPlanningName" />						 					   
+						 					   
+						</commUI:dateselection>
+			 		</div>							 		
+			 	</div>
+			</div>
+		</div>
+		<div class="row">	
+			<div class="col-xs-12 col-sm-6">
+				<div class="field-container-v">
+			 		<div class="label">Planning Name<span class="field-required">*</span></div>
+			 		<div class="field">			 			
+			 			<p:inputText id="txtPlanningName" 
+			 						 value="#{editPlanningForm.name}"			 						 
+			 						 required="true"
+			 						 requiredMessage="Planning Name is required" />
+			 		</div>							 		
+			 	</div>
+			</div>
+			<div class="col-xs-12 col-sm-6">
+				<div class="field-container-v">
+			 		<div class="label">Av. Amount<span class="field-required">*</span></div>
+			 		<div class="field">
+			 			<commUI:inputtext id="planningAmount" 
+			 							   value="#{editPlanningForm.amount}"
+					 					   required="true"
+					 					   requiredMessage="Amount is required" 
+					 					   onlyNumbers="true"/>
+			 		</div>							 		
+			 	</div>
+			</div>			
+		</div>
+		<div class="row">
+			<div class="col-xs-12" style="border-bottom: solid 2pt #666666">
+				<p:outputLabel value="Accounts" style="font-weight: bold" />
+			</div>
+			<div class="col-xs-12" style="height: 4px" />
+			<ui:repeat var="planAccount" value="#{editPlanningForm.listSelectedAccountsNotDeleted}" varStatus="status">
+				<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="white-space: nowrap;">
+					<p:selectBooleanCheckbox value="#{planAccount.selected}" />						
+					<span style="font-size: 9pt; padding-left: 4px; padding-bottom: 4px">
+						<p:outputLabel value="#{planAccount.account.name}" />
+					</span>
+				</div>
+			</ui:repeat>
+		</div>
+		<div class="row" style="display: #{editPlanningForm.listSelectedAccountsDeleted.isEmpty()?'none':'block'}">
+			<div class="col-xs-12" style="border-bottom: solid 2pt #666666">
+				<p:outputLabel value="Inactive Accounts" style="font-weight: bold; color: red" />
+			</div>
+			<div class="col-xs-12" style="height: 4px" />
+			<ui:repeat var="planAccount" value="#{editPlanningForm.listSelectedAccountsDeleted}" varStatus="status">
+				<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="white-space: nowrap;">
+					<p:selectBooleanCheckbox value="#{planAccount.selected}" />						
+					<span style="font-size: 9pt; padding-left: 4px; padding-bottom: 4px">
+						<p:outputLabel value="#{planAccount.account.name}" />
+					</span>
+				</div>
+			</ui:repeat>
+		</div>
+	</div>
+	<div style="padding-top: 6px" />	
+       	<div class="dlg-buttons-pane" style="text-align: right; width: 100%; padding-bottom: 4px">
+       		<p:commandButton value="Save" 
+      						 styleClass="button-primary"
+      						 icon="#{appIcons.OK.icon}"
+           					 actionListener="#{editPlanningController.save}"
+           					 update=":frmPlanning"
+           					 oncomplete="if(args.addOk){PF('wdgCreatePlanning').hide();}" />
+       		<p:commandButton value="Cancel"
+     						 immediate="true"
+     						 oncomplete="PF('wdgCreatePlanning').hide();"	 
+     						 styleClass="button-cancel"
+     						 icon="#{appIcons.CANCEL.icon}" />
+       	</div> 	    	          	    		     	                                                    
+</ui:composition>            
+

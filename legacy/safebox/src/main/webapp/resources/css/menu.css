@@ -1,0 +1,38 @@
+.menubar{
+	color: #002776;
+	background-color: #f8f8f8;	
+	widows: 80%!important;		
+}
+
+.menuitem{
+	color: #002776!important;
+	background-color: #f8f8f8!important;
+	font-size: 9pt!important;
+	padding-left: 8px!important;
+	padding-bottom: 4px;
+}
+
+.menuitem:FOCUS:HOVER:ACTIVE{
+	color: #002776!important;
+	background-color: #f8f8f8!important;
+	font-size: 9pt!important;
+}
+
+.submenuitem{
+	font-size: 9pt!important;
+	color: #000000!important;
+	background-color: #f8f8f8;
+}
+
+.submenuitem:FOCUS:HOVER:ACTIVE{
+	font-size: 9pt!important;
+	color: #000000!important;
+	background-color: #f8f8f8;
+}
+
+.navbar {
+    position: relative;
+    min-height: 30px!important;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+}

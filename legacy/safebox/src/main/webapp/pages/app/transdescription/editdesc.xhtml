@@ -1,0 +1,61 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">                          	
+           <div class="container-fluid">
+           <div class="row">
+           	<div class="col-xs-12 col-sm-6">
+           		<div class="field-container-v">
+				 		<div class="label">Category<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<commUI:selectoption id="listCategories"						 									 
+				 								  selectOption="#{editTransDescForm.categories}"
+				 								  converter="transactionCategoryConverter"
+				 								  width="310px">                               				 	         								
+	 								 		                                				 	         
+				 			</commUI:selectoption>				 												 						
+				 		</div>							 		
+				 	</div>
+           	</div>
+           </div>
+           	<div class="row">
+           		<div class="col-xs-12 col-sm-12">
+           			<div class="field-container-v">
+				 		<div class="label">Description<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<p:inputText id="category" 
+				 						 value="#{editTransDescForm.description}" 
+				 						 required="true"
+				 						 requiredMessage="Description is required"/>			 										 							
+				 		</div>							 		
+				 	</div>
+           		</div>   
+           		<div class="col-xs-12 col-sm-4">
+           			<div class="field-container-v">
+				 		<div class="label">In/Out<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<commUI:selectoption id="inout"						 									 
+				 								  selectOption="#{editTransDescForm.listInOut}"
+				 								  converter="inOutConverter" />				 						 										 						
+				 		</div>							 		
+				 	</div>
+           		</div>  
+           		<div class="col-xs-12 col-sm-12 dlg-buttons-pane">
+           			<p:commandButton value="Save" 
+	           							 styleClass="button-primary"
+	           							 icon="#{appIcons.OK.icon}"
+	           							 actionListener="#{editTransDescController.save}"
+	           							 update=":frmDescription:transDescriptions"
+	           							 oncomplete="if(args.addOk){ closeDialog(); PF('wdgTransDescriptions').filter();}" />
+           			<p:commandButton value="Cancel"
+           							 immediate="true"
+           							 oncomplete="closeDialog();"	 
+           							 styleClass="button-cancel"
+           							 icon="#{appIcons.CANCEL.icon}" />           	
+           		</div>         		           		        		
+           	</div>
+           </div>
+        </ui:composition>
+  

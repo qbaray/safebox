@@ -1,0 +1,23 @@
+$small_screen: 1200px;
+
+.home-left-nav {
+    @media only screen and (max-width: $small_screen) {
+        display: none;
+      }      
+}
+
+.pages-content {
+  width: 100%;
+  padding-top: 10px;
+  padding-left: 20px;
+
+  @media only screen and (max-width: $small_screen) {    
+    position: absolute;
+    top: 60px;
+  }
+
+  .page-tile-container {
+    padding-bottom: 8px;
+    border-bottom: solid 1pt #CCC;
+  }
+}

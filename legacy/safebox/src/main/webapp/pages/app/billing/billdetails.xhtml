@@ -1,0 +1,61 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">       	 	    
+        	<div style="text-align: right; width: 100%; padding-bottom: 4px">
+      				<p:commandButton icon="#{appIcons.NEW.icon}"
+      								value="Add Detail"
+   		 						 	title="Add Bill Detail"	
+   		 						 	actionListener="#{billDetailsController.addNewDetail}"
+   		 						 	update="billDetails"	    		 		
+   		 						 	oncomplete="PF('wdgBillDetails').filter();"				 
+   		 						 	styleClass="tool-item" />
+      		</div>
+      		<div style="height: 150px; overflow: auto">
+	     		<p:dataTable id="billDetails"
+	     						 widgetVar="wdgBillDetails"
+	     						 value="#{billDetailsForm.listBillDetails}"
+	     						 var="billDetail"
+	     						 emptyMessage="No Details for this Bill"
+	     						 rowIndexVar="rowIndex"
+	     						 style="height: 160px"
+	     						 styleClass="app-datatable">
+	     				<p:column headerText="Name">
+	     					<p:inputText value="#{billDetail.detailName}" />
+	     				</p:column>	
+	     				<p:column headerText="Value">
+	     					<p:inputText value="#{billDetail.detailValue}" />
+	     				</p:column>			 
+	     				
+	     				<p:column width="50" styleClass="col-center">
+	     					<p:commandButton icon="#{appIcons.DELETE.icon}"
+	     									 actionListener="#{billDetailsController.removeDetail(rowIndex)}"
+	     									 update="billDetails"
+	     									 oncomplete="PF('wdgBillDetails').filter();"
+	     									 title="Remove this Detail">
+	     						<p:confirm header="Inactivate Detaily" message="Confirm delete this Detail?" icon="ui-icon-alert" />				 
+	     					</p:commandButton>
+	     				</p:column>
+	     		</p:dataTable>
+	     	</div>	
+        	<div class="dlg-buttons-pane" style="text-align: right; width: 100%; padding-bottom: 4px">
+        		<p:commandButton value="Save" 
+       							 styleClass="button-primary"
+       							 icon="#{appIcons.OK.icon}"
+	           					 actionListener="#{billDetailsController.save}"
+	           					 update=":frmBills:bills"
+	           					 oncomplete="if(args.addOk){ closeDialog(); PF('wdgBillDetails').filter();}" />
+         		<p:commandButton value="Cancel"
+       							 immediate="true"
+       							 oncomplete="closeDialog();"	 
+       							 styleClass="button-cancel"
+       							 icon="#{appIcons.CANCEL.icon}" />
+        	</div>       	
+        	<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+  		 			<div style="text-align: center">
+  		 				<p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes button-primary" icon="#{appIcons.OK.icon}"/>
+		        	<p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no button-cancel" icon="#{appIcons.CANCEL.icon}" />
+  		 			</div>				        
+		    </p:confirmDialog>	        	
+        </ui:composition>

@@ -1,0 +1,143 @@
+<ui:composition template="/WEB-INF/templates/mainapptemplate.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">               
+    
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{accountGroupController.initializeForm()}" />		    
+	</f:metadata>
+    
+    <ui:define name="main_app">    	    	   	    	
+    	<h:form id="frmAccountGroup">    		
+    		<p:panel styleClass="panel-page-container">
+    		 <f:facet name="header">
+    		 	Account Groups    		 	
+    		 </f:facet>
+    		 <div>    		 	
+    		 	<div class="tool-items-container">
+    		 		<table style="width: 100%;">
+    		 			<tr>  
+    		 				<td class="hidden-xs">
+    		 					<p:inputText id="globalFilter-outside" 					            			
+					            			 placeholder="Serach"
+					            			 onkeyup="onDataTableFilterKeyUp(this, 'frmAccountGroup:accountGroups:globalFilter')" />
+    		 				</td>  		 				
+    		 				<td align="right" style="padding-right: 8px">
+    		 					<commUI:selectoption id="statusOptions"						 									 
+					 								  selectOption="#{accountGroupForm.selectOptions}"
+					 								  converter="statusOptionConverter"
+					 								  width="120px">
+                                				 	         
+									<p:ajax event="change" 
+	 								 		 oncomplete="clearDataTableFilter('frmAccountGroup:selectOptions', 'frmAccountGroup:accountGroups:globalFilter')" 
+	 								 		 listener="#{accountGroupController.refresh}" 
+	 								 		 update=":frmAccountGroup:accountGroups 
+	 								 		 		:frmAccountGroup:globalFilter-outside 
+	 								 		 		:frmAccountGroup:btnAdd" />		 												 					                              				 	        
+                                				 	         
+					 			</commUI:selectoption>    		 					
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton id="btnAdd" icon="#{appIcons.NEW.icon}"
+    		 						 title="New Category"
+    		 						 actionListener="#{accountGroupController.onNew}"
+    		 						 update=":frm-main-dlg"
+    		 						 disabled="#{not accountGroupForm.addEnabled}"
+    		 						 styleClass="tool-item" />
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton icon="#{appIcons.REFRESH.icon}"
+    		 						 actionListener="#{accountGroupController.refresh}"
+    		 						 update="accountGroups"
+    		 						 title="Refresh"
+    		 						 styleClass="tool-item" /> 
+    		 				</td>
+    		 			</tr>
+    		 		</table>    		 		 		 							 				
+    		 	</div>
+    		 	<div style="padding-top: 8px ">    		
+    		 		<p:dataTable id="accountGroups"
+    		 					 widgetVar="wdgAccountGroups"
+    		 					 value="#{accountGroupDataTable.values}"
+    		 					  var="accountGroup"
+    		 					  selectionMode="single"
+    		 					  selection="#{accountGroupDataTable.selectedValue}"
+    		 					  rowKey="#{accountGroup.id}"
+    		 					  styleClass="app-datatable"
+    		 					  paginator="true"
+    		 					  paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         		  rowsPerPageTemplate="10,20,40"
+                         		  rows="#{dataTableSettings.STARTROWS.value}"
+    		 					  emptyMessage="No Groups entered yet"
+    		 					  filteredValue="#{accountGroupDataTable.filteredValues}"
+    		 					  rowIndexVar="rowIndex">   
+    		 					  
+    		 			<f:facet name="header">    		
+    		 				<div style="text-align: right; padding-bottom: 4px"> 				
+					            <p:inputText id="globalFilter" 
+					            			 onkeyup="PF('wdgAccountGroups').filter()"
+					            			 placeholder="Serach"
+					            			 style="width: 1px!important;visibility: hidden!important;" />
+				            </div>			 
+				        </f:facet>		   		 					      		 				 
+    		 					      		 	
+    		 			<p:ajax event="filter" ignoreAutoUpdate="true" />		      		 	
+    		 					      		 					 
+    		 			<p:column headerText="Group Name" styleClass="col-default col-width-100"
+    		 					  sortBy="#{accountGroup.groupName}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{accountGroup.groupName}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{accountGroup.groupName}" styleClass="cell-default" />
+    		 			</p:column>
+    		 			    		 			   		 		
+    		 			<p:column width="50" styleClass="col-center">
+    		 				<div>
+	    		 				<p:menuButton value="" styleClass="menu-cell-buttons" >
+	    		 					<p:menuitem value="Edit Group" 
+	    		 								icon="#{appIcons.EDIT.icon}" 
+	    		 								actionListener="#{accountGroupController.onEdit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		rendered="#{accountGroupForm.selectOptions.selectedValue eq 'CURRENT'}"
+    		 							   		styleClass="cell-menuitem" />
+	    		 					<p:menuitem value="Inactivate Group" 
+	    		 								icon="#{appIcons.DELETE.icon}" 
+	    		 								rendered="#{accountGroupForm.selectOptions.selectedValue eq 'CURRENT'}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{accountGroupController.onDelete(rowIndex)}"
+    		 							   		update=":frmAccountGroup:accountGroups"
+    		 							   		oncomplete="PF('wdgAccountGroups').filter();">
+    		 							<p:confirm header="Inactivate Group" message="Confirm mark this Group as inactive?" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+	    		 					<p:menuitem value="Recover Group" 
+	    		 								icon="#{appIcons.RECOVER.icon}" 
+	    		 								rendered="#{accountGroupForm.selectOptions.selectedValue eq 'DELETED'}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{accountGroupController.onRecover(rowIndex)}"
+    		 							   		update=":frmAccountGroup:accountGroups"
+    		 							   		oncomplete="PF('wdgAccountGroups').filter();">
+    		 							   <p:confirm header="Recover Group" message="Confirm recover this Group" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+							        <p:menuitem value="View Audit" icon="#{appIcons.AUDIT.icon}"
+							        			actionListener="#{accountGroupController.openAudit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		styleClass="cell-menuitem" />						        
+							    </p:menuButton>
+							</div>        		 				
+    		 			</p:column>    		 			    		 			
+    		 		</p:dataTable>
+    		 		<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+    		 			<div style="text-align: center">
+    		 				<p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes button-primary" icon="#{appIcons.OK.icon}"/>
+				        	<p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no button-cancel" icon="#{appIcons.CANCEL.icon}" />
+    		 			</div>				        
+				    </p:confirmDialog>
+    		 	</div>
+    		 </div>	
+    		</p:panel>
+    	</h:form>      	 	  	    	    	 
+    </ui:define>    
+</ui:composition>

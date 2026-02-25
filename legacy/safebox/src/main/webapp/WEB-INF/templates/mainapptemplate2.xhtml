@@ -1,0 +1,475 @@
+<ui:composition template="/WEB-INF/templates/app_template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+    
+    <ui:define name="content">   
+    	<f:metadata>			   
+		    <f:event type="preRenderView" listener="#{mainPageController.initController}" />		   	   
+		</f:metadata>		
+		
+		<p:messages id="appMessages" for="appMessages" styleClass="appMessages" showDetail="true" showSummary="false" autoUpdate="true" closable="true" showIcon="false" />					
+		
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-xs-12 main-page-header">
+					<h:form id="frmMainPage">											
+						<table style="width: 100%">
+							<tr>
+								<td width="38" style="padding-right: 4px;padding-top: 8px">
+									<img src="../../../resources/images/gpbalctrl_logo3.png" width="36" />
+								</td>
+								<td align="left">									
+									<h3>										
+										safebox <span class="app-version">#{mainPageForm.version}</span>
+										<span id="ajaxstatus" style="display: none">
+											<i class="fa fa-spinner fa-spin" style="font-size: 18pt; color: #888888" />
+										</span>										
+									</h3>
+								</td>															
+								<td align="right" valign="middle"
+				    								width="32"
+				    								headers="32">
+				    				<table>
+				    					<tr>
+				    						<td style="padding-right: 12px">
+				    							<div class="round-div user-img-div hidden-xs">
+				   									<img src="../../../resources/images/no-user.png" width="38" height="38"/>
+				   								</div>
+				    						</td>
+				    						<td>
+				    							<div class="dropdown">
+												  <button class="btn dropdown-toggle left-nav-dropdown-button" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+												    #{mainPageController.resolveUserFullName()}
+												    <span class="caret"></span>
+												  </button>												  
+												  <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu1" style="text-align: left">
+												    <li style="text-align: center"><img src="../../../resources/images/no-user.png" width="48"/></li>
+												    <li role="separator" class="divider"></li>
+												    <li>
+												    	<p:commandLink value="Manage Profile" 
+												    				   styleClass="right-dropdown-item"
+												    				   actionListener="#{mainPageController.prepareUpdateProfile}"
+												    				   update=":frmUpdateProfile" 
+												    				   oncomplete="PF('wdgUpdateProfile').show();"/>
+												    </li>
+												    <li><p:commandLink value="Change Password" 
+												    				   styleClass="right-dropdown-item"
+												    				   actionListener="#{mainPageController.prepareChangePassword}"
+												    				   update=":frmChangePassword" 
+												    				   oncomplete="PF('wdgChangePassword').show();" /></li>
+												    <li class="visible-xs hidden-sm hidden-md hidden-lg"><p:link value="Setup Passcode" styleClass="right-dropdown-item"
+												    			 outcome="setuppasscode" /></li>												 
+												    <li role="separator" class="divider"></li>
+												    <li>
+												    	<p:commandLink value="User Settings" 
+												    				   styleClass="right-dropdown-item"
+												    				   actionListener="#{mainPageController.prepareUserSettings}"
+												    				   update=":frmUserSettings" 
+												    				   oncomplete="PF('wdgUserSettings').show();"/>
+												    </li>
+												    <li role="separator" class="divider"></li>
+												    <li><p:commandLink value="Logout"
+												    				   actionListener="#{mainPageController.logout()}" update="@form"	 
+												    				   styleClass="right-dropdown-item" /></li>
+												  </ul>
+												</div>
+				    						</td>
+				    					</tr>
+				    				</table>													   								
+								</td>
+							</tr>
+						</table>
+						<div id="menubar" class="visible-xs visible-sm visible-md">
+							<nav class="navbar navbar-default">
+							  <div class="container-fluid">							    
+							    <div class="navbar-header">
+							      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#nav-menu-mobile" aria-expanded="false">
+							        <span class="sr-only">Toggle navigation</span>
+							        <span class="icon-bar"></span>
+							        <span class="icon-bar"></span>
+							        <span class="icon-bar"></span>
+							      </button>	
+							      <div style="padding-top: 14px; padding-left: 8px; padding-right: 12px">
+								      <span class="fa fa-home" style="padding-right: 8px; font-size: 14pt; color: #f66e55"/>
+								      <p:link value="Home" 					    				   			
+			    				   			 outcome="home" 		    				   			
+			    				   			 styleClass="home-nav-item"/>
+		    				   	   </div>		 						     
+							    </div>
+														   
+							    <div class="collapse navbar-collapse" id="nav-menu-mobile">
+							      <ul class="nav navbar-nav">							       							        
+							        <li class="dropdown">
+							          <a href="#" class="dropdown-toggle nav-menu-item-mobile" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Accounts <span class="caret"></span></a>
+							          <ul class="dropdown-menu">
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="Account Types" />
+										  		<ui:param name = "navigateTo" value="accounttypes" />
+										  	</ui:include>
+							            </li>
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="View Accounts" />
+										  		<ui:param name = "navigateTo" value="accounts" />
+										  	</ui:include>
+							            </li>							         
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="Transactions" />
+										  		<ui:param name = "navigateTo" value="transactions" />
+										  	</ui:include>
+							            </li>							           
+							          </ul>
+							        </li>
+							        <li class="dropdown">
+							          <a href="#" class="dropdown-toggle nav-menu-item-mobile" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Transactions <span class="caret"></span></a>
+							          <ul class="dropdown-menu">
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="Manage Categories" />
+										  		<ui:param name = "navigateTo" value="transcategories" />
+										  	</ui:include>
+							            </li>
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="Manage Descriptions" />
+										  		<ui:param name = "navigateTo" value="transdescs" />
+										  	</ui:include>
+							            </li>
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="View Transactions" />
+										  		<ui:param name = "navigateTo" value="transactions" />
+										  	</ui:include>
+							            </li>							           
+							          </ul>
+							        </li>
+							        <li class="dropdown">
+							          <a href="#" class="dropdown-toggle nav-menu-item-mobile" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Billing <span class="caret"></span></a>
+							          <ul class="dropdown-menu">
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="Manage Bills" />
+										  		<ui:param name = "navigateTo" value="billing" />
+										  	</ui:include>
+							            </li>							            							          
+							          </ul>
+							        </li>
+							        <li class="dropdown">
+							          <a href="#" class="dropdown-toggle nav-menu-item-mobile" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Planning <span class="caret"></span></a>
+							          <ul class="dropdown-menu">
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="Manage Planning" />
+										  		<ui:param name = "navigateTo" value="planning" />
+										  	</ui:include>
+							            </li>							            							          
+							          </ul>
+							        </li>
+							        <li class="dropdown">
+							          <a href="#" class="dropdown-toggle nav-menu-item-mobile" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Settings <span class="caret"></span></a>
+							          <ul class="dropdown-menu">
+							          	<li>
+							          		<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="Account Groups" />
+										  		<ui:param name = "navigateTo" value="accountgroups" />
+										  	</ui:include>
+							          	</li>
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="Transaction Categories" />
+										  		<ui:param name = "navigateTo" value="transcategories" />
+										  	</ui:include>
+							            </li>
+							            <li>
+							            	<ui:include src="nav/item.xhtml">
+										  		<ui:param name = "text" value="Transaction Descriptions" />
+										  		<ui:param name = "navigateTo" value="transdescs" />
+										  	</ui:include>
+							            </li>
+							          </ul>
+							        </li>
+							      </ul>							      
+							    </div><!-- /.navbar-collapse -->
+							  </div><!-- /.container-fluid -->
+							</nav>
+						</div>
+					</h:form>											
+				</div>
+			</div>
+				<div class="row" style="margin-top: -10px;">
+					<div id="div-left-nav" 
+						 class="col-md-3 
+						        col-lg-2 
+						        hidden-xs 
+						        hidden-sm 
+						        hidden-md						        
+						        left-nav-container">
+						<h:form>							
+					    	<div class="gohome-container">
+					    		<table style="width: 100%">
+					    			<tr>
+					    				<td align="left" style="padding-bottom: 8px; padding-left: 8px">
+					    				   <span class="fa fa-home" style="padding-right: 8px; color: #f66e55"/>	
+					    				   <p:link value="Home" 					    				   			
+					    				   			 outcome="home" 
+					    				   			 styleClass="home-nav-item nav-menu-item"/>					    					
+					    				</td>
+					    				<td align="right" style="padding-top: 4px">
+					    					<p:commandLink actionListener="#{mainPageController.logout()}" update="@form" >
+					    						<div style="font-size: 10pt; 
+					    									padding-left: 11px;
+					    									color: #000000;
+					    									padding-bottom: 8px;
+					    									margin-top: -5px">
+					    							Logout		
+					    							<span class="fa fa-sign-out" 
+					    								  style="padding-left: 8px; 
+					    										 font-size: 12pt;
+					    										 color: #f66e55"/>
+					    						</div>
+					    					</p:commandLink>
+					    				</td>
+					    			</tr>
+					    		</table>						
+							</div>
+							<div id="accordion">						
+								<ui:include src="nav/headeritem.xhtml">
+									<ui:param name = "icon" value="accounts-black-16.png" />
+									<ui:param name = "text" value="Accounts" />
+								</ui:include>										  
+							  <div class="nav-menu-item-holder">
+							  	<ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="Account Types" />
+							  		<ui:param name = "navigateTo" value="accounttypes" />
+							  	</ui:include>					    
+							    <ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="View Accounts" />
+							  		<ui:param name = "navigateTo" value="accounts" />
+							  	</ui:include>
+							    <ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="Transactions" />
+							  		<ui:param name = "navigateTo" value="transactions" />
+							  	</ui:include>					   
+							  </div>
+							  <ui:include src="nav/headeritem.xhtml">
+									<ui:param name = "icon" value="trans-nav-16.png" />
+									<ui:param name = "text" value="Transactions" />
+								</ui:include>					  					  
+							  <div class="nav-menu-item-holder">
+							   	<ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="Manage Categories" />
+							  		<ui:param name = "navigateTo" value="transcategories" />
+							  	</ui:include>
+							    <ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="Manage Descriptions" />
+							  		<ui:param name = "navigateTo" value="transdescs" />
+							  	</ui:include>
+							    <ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="View Transactions" />
+							  		<ui:param name = "navigateTo" value="transactions" />
+							  	</ui:include>
+							  </div>
+							  <ui:include src="nav/headeritem.xhtml">
+									<ui:param name = "icon" value="bill-nav-16.png" />
+									<ui:param name = "text" value="Billing" />
+								</ui:include>
+							  <div class="nav-menu-item-holder">
+							    <ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="Manage Bills" />
+							  		<ui:param name = "navigateTo" value="billing" />
+							  	</ui:include>							  
+							  </div>
+							  <ui:include src="nav/headeritem.xhtml">
+									<ui:param name = "icon" value="planning-16.png" />
+									<ui:param name = "text" value="Planning" />
+								</ui:include>
+							  <div class="nav-menu-item-holder">
+							    <ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="Manage Planning" />
+							  		<ui:param name = "navigateTo" value="planning" />
+							  	</ui:include>							  
+							  </div>
+							  <ui:include src="nav/headeritem.xhtml">
+									<ui:param name = "icon" value="setting-nav-16.png" />
+									<ui:param name = "text" value="Settings" />
+								</ui:include>
+							   <div class="nav-menu-item-holder">	
+							   <ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="Account Groups" />
+							  		<ui:param name = "navigateTo" value="accountgroups" />
+							  	</ui:include>						   
+							    <ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="Transaction Categories" />
+							  		<ui:param name = "navigateTo" value="transcategories" />
+							  	</ui:include>
+							    <ui:include src="nav/item.xhtml">
+							  		<ui:param name = "text" value="Transaction Descriptions" />
+							  		<ui:param name = "navigateTo" value="transdescs" />
+							  	</ui:include>
+							  </div>
+							</div> 
+						</h:form>
+					</div>
+					<div class="col-xs-12 col-sm-12 col-md-10 page-container">						
+						<ui:insert name="main_app">
+				    		main app
+				    	</ui:insert>
+					</div>
+				</div>
+			</div>    		
+		<h:form id="frm-main-dlg">
+			<p:dialog id="#{mainPageForm.pageDialog.id}"
+					  widgetVar="#{mainPageForm.pageDialog.widgetVar}"	
+					  header="#{mainPageForm.pageDialog.header}"
+					  closable="#{mainPageForm.pageDialog.closable}"
+					  closeOnEscape="#{mainPageForm.pageDialog.closeOnEscape}"
+					  draggable="#{mainPageForm.pageDialog.draggable}"
+					  dynamic="true"
+					  maximizable="#{mainPageForm.pageDialog.maximizable}"
+					  resizable="#{mainPageForm.pageDialog.resizable}"
+					  responsive="true"
+					  hideEffect="fade"				
+					  width="#{mainPageForm.pageDialog.width}"					
+					  modal="#{mainPageForm.pageDialog.modal}"
+					  styleClass="#{mainPageForm.pageDialog.styleClass}"
+					  onShow="resolveDialogSize(this, 'divDlgContainer');">
+	
+				<p:messages id="dlgMessages" 														
+							styleClass="dlgMessages" 
+							showDetail="true" 
+							showSummary="false" 
+							autoUpdate="true" 
+							closable="true" 
+							showIcon="false" />
+				
+				<div id="divDlgContainer" style="overflow: auto">
+					<ui:include src="#{mainPageForm.pageDialog.src}" />
+				</div>				  				
+					  
+			</p:dialog>					            
+		</h:form>
+		<h:form id="frmUpdateProfile">
+			<p:dialog id="dlgUpdateProfile"
+					  widgetVar="wdgUpdateProfile"	
+					  header="Update Profile"					  
+					  closeOnEscape="true"					 					  
+					  resizable="false"
+					  responsive="true"
+					  hideEffect="fade"				
+					  width="40%"					
+					  modal="true"
+					  onShow="resolveDialogSize(this, 'dlgUpdateProfileContainer');">
+	
+				<p:messages id="dlgMessages" 														
+							styleClass="dlgMessages" 
+							showDetail="true" 
+							showSummary="false" 
+							autoUpdate="true" 
+							closable="true" 
+							showIcon="false" />
+				
+				<div id="dlgUpdateProfileContainer" style="overflow: auto">
+					<ui:include src="../../pages/app/user/update-profile.xhtml" />
+				</div>				  				
+					  
+			</p:dialog>	
+		</h:form>
+		
+		<h:form id="frmChangePassword">
+			<p:dialog id="dlgChangePassword"
+					  widgetVar="wdgChangePassword"	
+					  header="Change Password"					  
+					  closeOnEscape="true"					 					  
+					  resizable="false"
+					  responsive="true"
+					  hideEffect="fade"				
+					  width="40%"					
+					  modal="true"
+					  onShow="resolveDialogSize(this, 'dlgChangePasswordContainer');">
+	
+				<p:messages id="dlgMessages" 														
+							styleClass="dlgMessages" 
+							showDetail="true" 
+							showSummary="false" 
+							autoUpdate="true" 
+							closable="true" 
+							showIcon="false" />
+				
+				<div id="dlgChangePasswordContainer" style="overflow: auto">
+					<ui:include src="../../pages/app/user/change-password.xhtml" />
+				</div>				  				
+					  
+			</p:dialog>	
+		</h:form>	
+		
+		<h:form id="frmUserSettings">
+			<p:dialog id="dlgUserSettings"
+					  widgetVar="wdgUserSettings"	
+					  header="User Settings"					  
+					  closeOnEscape="true"					 					  
+					  resizable="false"
+					  responsive="true"
+					  hideEffect="fade"				
+					  width="40%"					
+					  modal="true"
+					  dynamic="true"
+					  onShow="resolveDialogSize(this, 'dlgUserSettingsContainer');">
+	
+				<p:messages id="dlgUserSettingsMessages" 														
+							styleClass="dlgMessages" 
+							showDetail="true" 
+							showSummary="false" 
+							autoUpdate="true" 
+							closable="true" 
+							showIcon="false" />
+				
+				<div id="dlgUserSettingsContainer" style="overflow: auto">
+					<ui:include src="#{userSettingForm.xhtmlPath}" />
+				</div>				  				
+					  
+			</p:dialog>	
+		</h:form>						
+    <script>        
+    try{
+    	$(document).ready(function(){	    		
+    		setupGui();
+    		$(window).resize(function() {
+    			setupGui();	
+    		});
+    	});
+	}catch(err2){
+		alert(err2);
+	}
+	
+	function setupGui(){
+		try{							
+			
+			if($("#div-left-nav").length){
+				$("#div-left-nav").height($(window).height() - 40);
+			}
+			
+			if($("#accordion").length){
+				$("#accordion").accordion({
+					  beforeActivate: function( event, ui ) {							 
+						  $(ui.oldHeader).css('border-left','0pt');						 						
+						  $(ui.newHeader).css('border-left','solid 2pt #f66e55');
+					  },
+					  create: function( event, ui ) {
+						 $(ui.header).css('border-left','solid 2pt #f66e55');						 				
+					  }
+					});
+				$("#accordion").height($("#div-left-nav").height());
+			}					
+		}catch(err){
+			alert(err);
+		}						
+	}	
+    </script>     	    	   
+    </ui:define>          
+</ui:composition>

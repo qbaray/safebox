@@ -1,0 +1,415 @@
+<ui:composition template="/WEB-INF/templates/mainapptemplate.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">               
+    
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{transactionController.initializeForm()}" />		    
+	</f:metadata>
+    
+    <ui:define name="main_app">    	    	   	
+    	<h:form id="frmTransactions">    		
+    		<p:panel styleClass="panel-page-container">
+    		 <f:facet name="header">
+    		 	Transactions   		 	
+    		 </f:facet>
+    		 <div>
+    		 	<div class="tool-items-container">
+    		 		<table style="width: 100%;">
+    		 			<tr>  
+    		 				<td class="hidden-xs" style="width: 40%">
+    		 					<p:inputText id="globalFilter-outside" 					            			
+					            			 placeholder="Serach"
+					            			 onkeyup="onDataTableFilterKeyUp(this, 'frmTransactions:transactions:globalFilter')" />
+    		 				</td> 
+    		 				<td align="right">
+    		 					<table>
+    		 						<tr>
+    		 							<td align="right" width="30">
+			    		 					<p:commandButton id="btnTransIn" icon="#{appIcons.TRANSIN.icon}"
+			    		 						 title="Transaction In"
+			    		 						 actionListener="#{transactionController.onTransIn}"
+    		 						 			 update=":frm-main-dlg"
+    		 						 			 disabled="#{transactionForm.searchFilter.allowMultiSelection}"
+			    		 						 styleClass="tool-item" />
+			    		 				</td>
+			    		 				<td align="right" width="30">
+			    		 					<p:commandButton id="btnTransOut" icon="#{appIcons.TRANSOUT.icon}"
+			    		 						 title="Transaction Out"
+			    		 						 actionListener="#{transactionController.onTransOut}"
+    		 						 			 update=":frm-main-dlg"
+    		 						 			 disabled="#{transactionForm.searchFilter.allowMultiSelection}"
+			    		 						 styleClass="tool-item" />
+			    		 				</td>
+			    		 				<td align="right" width="30">
+			    		 					<p:commandButton id="btnAdjustCreditBalance" icon="#{appIcons.ADJUSTCREDITBALANCE.icon}"
+			    		 						 title="Adjust Credit Balance"
+			    		 						 actionListener="#{transactionController.onAdjustCreditBalance}"
+    		 						 			 update=":frm-main-dlg"
+    		 						 			 disabled="#{transactionForm.searchFilter.allowMultiSelection or (not transactionForm.accountOptions.selectedValue.accountType.hasLimit)}"
+			    		 						 styleClass="tool-item" />
+			    		 				</td>
+			    		 				<td align="right" width="30">
+			    		 					<p:commandButton id="btnRefresh" icon="#{appIcons.REFRESH.icon}"
+			    		 						 title="Refresh"
+			    		 						 actionListener="#{transactionController.refresh}"
+    		 						 			 update="transactions"
+			    		 						 styleClass="tool-item" />
+			    		 				</td> 
+    		 						</tr>
+    		 					</table>
+    		 				</td> 		 				    		 				    		 				   		 				
+    		 			</tr>
+    		 		</table>    		 		 		 							 				
+    		 	</div>
+    		 	<div class="container-fluid">
+    		 		<div class="row">
+    		 			<div class="col-xs-12 col-sm-2">
+    		 				<div class="field-container-v">
+						 		<div class="label">
+						 			Accounts						 		
+						 			</div>
+						 		<div class="field">
+						 			<table style="width: 100%">
+						 				<tr>						 					
+						 					<td width="100%">
+						 						<p:outputPanel id="plnAccountList" rendered="#{not transactionForm.searchFilter.allowMultiSelection}">
+							 						<commUI:selectoption id="accountOptions"						 									 
+									 								  	  selectOption="#{transactionForm.accountOptions}"
+									 								      converter="accountConverter"
+									 								      rendered="#{not transactionForm.searchFilter.allowMultiSelection}" >
+				                                				 	         
+															<p:ajax event="change"
+										 							listener="#{transactionController.refresh}"
+										 							update=":frmTransactions:transactions frmTransactions:btnAdjustCreditBalance" 
+										 							oncomplete="PF('wdgTransactions').filter();"/>								 					                              				 	        
+					                                				 	         
+										 			</commUI:selectoption>
+									 			</p:outputPanel>
+									 			<p:outputPanel id="plnAccountMultiList" rendered="#{transactionForm.searchFilter.allowMultiSelection}">
+										 			<commUI:checkboxselectoption id="accountMultiOptions"						 									 
+											 								  	  selectOption="#{transactionForm.accountOptions}"
+											 								      converter="accountConverter"
+											 								      label="Accounts" 
+											 								      rendered="#{transactionForm.searchFilter.allowMultiSelection}" />
+										 		</p:outputPanel>						      
+						 					</td>
+						 					<td width="24" style="padding-left: 8px">
+						 						<p:commandButton id="btnAccsListOpts" icon="#{appIcons.CIRCLE_ARROW_DOWN.icon}" type="button" styleClass="tool-item" />
+						 						<p:overlayPanel id="pnlAccsListOpts" for="btnAccsListOpts" 
+					    		 								hideEffect="fade" 
+					    		 								styleClass="trans-advanced-filter-panel" 
+					    		 								showCloseIcon="true">
+					    		 					<div style="border-bottom: solid 1pt #666666">
+					    		 						<p:outputLabel value="Accounts List Options" style="font-size: 13pt; font-weight: bold;" />
+					    		 					</div>
+					    		 					<div style="padding-top: 8px">
+					    		 						<p:selectBooleanCheckbox itemLabel="Display Deleted" value="#{transactionForm.searchFilter.displayDeleted}">
+					    		 							<p:ajax event="change" update="@form" listener="#{transactionController.populateListAccounts}" />
+					    		 						</p:selectBooleanCheckbox>
+					    		 					</div>
+					    		 					<div style="padding-top: 8px">
+					    		 						<p:selectBooleanCheckbox itemLabel="Allow Multi-Selection" value="#{transactionForm.searchFilter.allowMultiSelection}" >
+					    		 							<p:ajax event="change" update="@form" listener="#{transactionController.refresh}" />
+					    		 						</p:selectBooleanCheckbox>
+					    		 					</div>			
+		    		 							</p:overlayPanel>
+						 					</td>
+						 				</tr>
+						 			</table>						 										 							 					 								 				 									 					 										 			
+						 		</div>							 		
+						 	</div>    		 				
+    		 			</div>
+    		 			<div class="col-xs-6 col-sm-2">
+    		 				<div class="field-container-v">
+						 		<div class="label">From</div>
+						 		<div class="field">
+						 			<commUI:dateselection id="fromDate"
+						 									value="#{transactionForm.searchFilter.fromDate}" 
+						 									format="MM/dd/yyyy" />
+                                 				 	         									 					 												 					                              				 	                                        				 	         						 								 			 										 						
+						 		</div>							 		
+						 	</div>    		 				
+    		 			</div>
+    		 			<div class="col-xs-6 col-sm-2">
+    		 				<div class="field-container-v">
+						 		<div class="label">To</div>
+						 		<div class="field">
+						 			<commUI:dateselection id="toDate"
+						 									value="#{transactionForm.searchFilter.toDate}" 
+						 									format="MM/dd/yyyy" />		 										 							
+						 		</div>							 		
+						 	</div>    		 				
+    		 			</div>
+    		 			<div class="col-xs-12 col-sm-2 trans-search-btn">    		
+    		 				<p:commandButton id="btnAdvancedFilter" icon="#{appIcons.FILTER.icon}" type="button" styleClass="tool-item" /> 
+    		 				<p:overlayPanel id="pnlTransAdvancedFilter" for="btnAdvancedFilter" 
+    		 								hideEffect="fade" 
+    		 								styleClass="trans-advanced-filter-panel" 
+    		 								showCloseIcon="true" dismissable="false">
+    		 					<div class="container-fluid">
+	    		 					<div class="row">
+	    		 						<div class="col-xs-12">
+	    		 							<fieldset style="text-align: left">
+	    		 								<legend style="font-size: 10pt">Amount Range</legend>	    		 								
+	    		 								<div class="container-fluid" style="padding-left: 1px; padding-right: 1px">
+	    		 									<div class="row">
+	    		 										<div class="col-xs-6">
+	    		 											<div class="field-container-v">
+														 		<div class="label">From</div>
+														 		<div class="field">
+														 			<commUI:inputtext id="fromAmount" 
+														 							   value="#{transactionForm.searchFilter.fromAmount}"																 					  
+																 					   onlyNumbers="true"/>
+								                                 				 	         									 					 												 					                              				 	                                        				 	         						 								 			 										 						
+														 		</div>							 		
+														 	</div>
+	    		 										</div>
+	    		 										<div class="col-xs-6">
+	    		 											<div class="field-container-v">
+														 		<div class="label">To</div>
+														 		<div class="field">
+														 			<commUI:inputtext id="toAmount" 
+														 							   value="#{transactionForm.searchFilter.toAmount}"																 					  
+																 					   onlyNumbers="true"/>
+								                                 				 	         									 					 												 					                              				 	                                        				 	         						 								 			 										 						
+														 		</div>							 		
+														 	</div>
+	    		 										</div>
+	    		 									</div>	    		 									
+	    		 								</div>
+	    		 							</fieldset>
+	    		 							<FIELDSET style="text-align: left">
+	    		 								<LEGEND style="font-size: 10pt">Categories/Descriptions</LEGEND>
+	    		 								<div class="container-fluid" style="padding-left: 1px; padding-right: 1px">
+	    		 								<div class="row">
+	    		 										<div class="col-xs-6">
+	    		 											<div class="field-container-v">
+														 		<div class="label">Categories</div>
+														 		<div class="field">
+														 			<commUI:checkboxselectoption id="listFilterCategories"						 									 
+													 								  	  selectOption="#{transactionForm.searchFilter.categories}"
+													 								      converter="transactionCategoryConverter"
+													 								      label="Categories" >
+										                              				 	         
+																			<p:ajax event="change" 
+																					listener="#{transactionController.onCategoryFilterChange}"
+																					update="frmTransactions:listFilterDescriptions:checkboxSelectionOption" />							 					                              				 	        
+										                               				 	         
+														 			</commUI:checkboxselectoption>	
+														 								 									 												 	
+														 		</div>							 		
+														 	</div>
+	    		 										</div>
+	    		 										<div class="col-xs-6">
+	    		 											<div class="field-container-v">
+														 		<div class="label">Descriptions</div>
+														 		<div class="field">
+														 			<commUI:checkboxselectoption id="listFilterDescriptions"						 									 
+													 								  	  selectOption="#{transactionForm.searchFilter.descriptions}"
+													 								      converter="transactionDerscriptionConverter"
+													 								      label="Descriptions" />										                              				 	         																			
+														 								 									 												 	
+														 		</div>							 		
+														 	</div>
+	    		 										</div>
+	    		 									</div>
+	    		 								</div>	
+	    		 							</FIELDSET>
+	    		 							<FIELDSET style="text-align: left">
+	    		 								<LEGEND style="font-size: 10pt">Reason</LEGEND>
+	    		 								<div class="container-fluid" style="padding-left: 1px; padding-right: 1px">
+	    		 								<div class="row">
+    		 										<div class="col-xs-12">
+    		 											<commUI:inputtext id="filterReason" 
+											 							   value="#{transactionForm.searchFilter.reason}" />
+    		 										</div>	    		 										
+	    		 									</div>
+	    		 								</div>	
+	    		 							</FIELDSET>
+	    		 						</div>
+	    		 					</div>
+    		 					</div>    		 					
+    		 				</p:overlayPanel>				
+    		 				<p:commandButton value="Search"
+    		 								 icon="#{appIcons.SEARCH.icon}" 
+    		 								 actionListener="#{transactionController.refresh}"
+    		 								 update="transactions"
+    		 								 oncomplete="clearDataTableFilter('frmTransactions:globalFilter-outside', 'frmTransactions:transactions:globalFilter')" 
+    		 								 styleClass="button-primary" />   		    		 								  			
+    		 			</div>
+    		 		</div>
+    		 	</div>
+    		 	<div style="padding-top: 8px">
+    		 		<p:dataTable id="transactions"
+    		 					 widgetVar="wdgTransactions"
+    		 					  value="#{transactionsDataTable.values}"
+    		 					  var="transaction"
+    		 					  selectionMode="single"
+    		 					  selection="#{transactionsDataTable.selectedValue}"
+    		 					  rowKey="#{transaction.id}"
+    		 					  styleClass="app-datatable"
+    		 					  paginator="true"
+    		 					  paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         		  rowsPerPageTemplate="#{dataTableSettings.ROWSPERPAGETEMPLATE.value}"
+                         		  rows="#{dataTableSettings.STARTROWS.value}"
+    		 					  emptyMessage="There are no transactions"
+    		 					  filteredValue="#{transactionsDataTable.filteredValues}"
+    		 					  rowIndexVar="rowIndex">
+    		 					  
+    		 					  
+						<f:facet name="header">    		
+    		 				<div style="text-align: right; padding-bottom: 4px"> 				
+					            <p:inputText id="globalFilter" 
+					            			 onkeyup="PF('wdgTransactions').filter()"
+					            			 placeholder="Serach"
+					            			 style="width: 1px!important;visibility: hidden!important;" />
+				            </div>			 
+				        </f:facet>		   		 					      		 				 
+    		 					      		 	
+    		 			<p:ajax event="filter" ignoreAutoUpdate="true" />	
+    		 			
+    		 			<p:column width="32">
+				            <p:rowToggler />
+				        </p:column>	
+    		 			
+    		 			<p:column headerText="Account" 
+    		 					  styleClass="col-default col-width-100"
+    		 					  sortBy="#{transaction.account.name}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transaction.account.name}"
+    		 					  filterStyle="display:none; visibility:hidden;"
+    		 					  rendered="#{transactionForm.searchFilter.allowMultiSelection}" >
+    		 				<p:outputLabel value="#{transaction.account.name}" styleClass="cell-default" />
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="#{componentController.mobileView?'Amnt':'Amount'}" 
+    		 					  styleClass="col-default col-width-100"
+    		 					  sortBy="#{transaction.amount}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transaction.amount}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transaction.amount}" styleClass="cell-right"
+    		 								style="color: #{transactionController.resolveAmountFieldColor(rowIndex)}">
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+    		 				</p:outputLabel>
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Category" 
+    		 					  styleClass="col-default col-width-100 hidden-xs"
+    		 					  sortBy="#{transaction.transactionDescription.category.category}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transaction.transactionDescription.category.category}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transaction.transactionDescription.category.category}" styleClass="cell-default" />
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="#{componentController.mobileView?'Desc':'Description'}" styleClass="col-default col-width-100"
+    		 					  sortBy="#{transaction.transactionDescription.description}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transaction.transactionDescription.description}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transaction.transactionDescription.description}" styleClass="cell-default" />
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Reason" 
+    		 					  styleClass="col-default col-width-100 hidden-xs hidden-sm"
+    		 					  sortBy="#{transaction.reason}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transaction.reason}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transaction.reason}" styleClass="cell-default" />
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Date" styleClass="col-default col-width-100 hidden-xs"
+    		 					  sortBy="#{transaction.transactionDate}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transaction.transactionDate}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transaction.transactionDate}" styleClass="cell-default">
+    		 					<f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss"  />
+    		 				</p:outputLabel>
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Floor Balance" 
+    		 					  styleClass="col-default col-width-100 hidden-xs hidden-sm"
+    		 					  sortBy="#{transaction.transFloorBalance}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transaction.transFloorBalance}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transaction.transFloorBalance}" styleClass="cell-right">
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+    		 				</p:outputLabel>
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Real Balance" 
+    		 					  styleClass="col-default col-width-100 hidden-xs hidden-sm"
+    		 					  sortBy="#{transaction.realBalance}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transaction.realBalance}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transaction.realBalance}" styleClass="cell-right"
+    		 							   style="color: #{transactionController.resolveRealBalanceFieldColor(rowIndex)}">
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+    		 				</p:outputLabel>
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="#{componentController.mobileView?'Av.Blce':'Av. Balance'}" styleClass="col-default col-width-100"
+    		 					  sortBy="#{transaction.availableBalance}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transaction.availableBalance}"
+    		 					  filterStyle="display:none; visibility:hidden;"
+    		 					  rendered="#{not transactionForm.searchFilter.allowMultiSelection}" >
+    		 				<p:outputLabel value="#{transaction.availableBalance}" styleClass="cell-right"
+    		 							   style="color: #{transactionController.resolveAvBalanceFieldColor(rowIndex)}">
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+    		 				</p:outputLabel>
+    		 			</p:column>
+    		 			     		 			 
+    		 			<p:column width="50" styleClass="col-center">
+    		 				<div>
+	    		 				<p:menuButton value="" styleClass="menu-cell-buttons" >
+	    		 					<p:menuitem value="Edit Fields" 
+	    		 								icon="#{appIcons.EDIT.icon}" 
+	    		 								actionListener="#{transactionController.onEditFields(rowIndex)}"
+    		 							   		update=":frm-main-dlg"    		 							   		
+    		 							   		styleClass="cell-menuitem" />
+	    		 					<p:menuitem value="Void Transaction" 
+	    		 								icon="#{appIcons.DELETE.icon}" 	    		 								
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{transactionController.onVoid(rowIndex)}"
+    		 							   		disabled="#{transaction.voided}"
+    		 							   		update=":frmTransactions:transactions"
+    		 							   		oncomplete="PF('wdgTransactions').filter();">
+    		 							<p:confirm header="Void this transaction" message="Confirm void this transaction?" icon="ui-icon-alert" />
+    		 						</p:menuitem>	    		 					
+							        <p:menuitem value="View Audit" icon="#{appIcons.AUDIT.icon}"
+							        			actionListener="#{transactionController.onAudit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		styleClass="cell-menuitem" />						        
+							    </p:menuButton>
+							</div>        		 				
+    		 			</p:column> 
+    		 			
+    		 			<p:rowExpansion>
+    		 				<ui:include src="trans-row-expansion.xhtml">
+    		 					<ui:param name="transaction" value="#{transaction}" />
+    		 				</ui:include>    		 					           				
+		           		</p:rowExpansion>
+    		 			   		 					  
+    		 		</p:dataTable>
+    		 		<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+    		 			<div style="text-align: center">
+    		 				<p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes button-primary" icon="#{appIcons.OK.icon}"/>
+				        	<p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no button-cancel" icon="#{appIcons.CANCEL.icon}" />
+    		 			</div>				        
+				    </p:confirmDialog>
+    		 	</div>
+    		 </div>	
+    		</p:panel>
+    	</h:form>      	    	    	   
+    </ui:define>    
+</ui:composition>

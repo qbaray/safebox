@@ -1,0 +1,254 @@
+<ui:composition template="/WEB-INF/templates/mainapptemplate.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">               
+    
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{homeController.initializeForm()}" />		    
+	</f:metadata>
+    
+    <ui:define name="main_app">    	    	   	    	   	    	
+    	<h:form id="frmHome">    		    	
+    		<p:panel styleClass="panel-page-container">
+    		 <f:facet name="header">    
+    		 	<table class="home-panel-title-bar" >
+    		 		<tr>
+    		 			<td>
+    		 				Home
+    		 			</td>
+    		 			<td width="100%" align="right">
+    		 				<p:commandLink actionListener="#{homeController.onBugReport}" 
+    		 							   update=":frm-main-dlg"
+    		 							   title="Report Bug/Suggestion]" >
+								<h:outputText style="font-size: 11pt" styleClass="fa fa-bug" />			                                	
+							</p:commandLink>
+    		 			</td>
+    		 		</tr>
+    		 	</table>		     		 	    		 	    		 
+    		 </f:facet>    		     		     	    		     		     		     		      		     		
+    		 <p:outputPanel id="pnl-warn-reg-device" rendered="#{homeForm.displayRegWarnPanel}">
+	    		 <div class="alert alert-warning 
+	    		 	  		visible-xs hidden-sm 
+	    		 	  		hidden-md hidden-lg" 
+	    		 	  role="alert">
+	    		 	<div>
+	    		 		Your device has not been registered to allow pattern login.
+	    		 	</div>
+	    		 	<div style="width: 100%; text-align: right; padding-top: 8px">
+	    		 		<span>
+	    		 			<p:commandLink value="Register"
+	    		 						   actionListener="#{homeController.registerDevice}"
+	    		 						   update="frmHome"	 
+	    		 						   style="padding-right: 4px; font-weight: bold;" />
+	    		 		</span>
+	    		 		<span><p:commandLink value="Hide"
+	    		 							 actionListener="#{homeController.hideDisplayWarnRegDevice}" 
+	    		 							 update="frmHome"
+	    		 							 style="font-weight: bold;" /></span>
+	    		 	</div>
+	    		 </div>
+    		 </p:outputPanel>
+    		 <div>
+    		 	<div class="container-fluid">
+    		 		<div class="row">
+    		 			<div class="hidden-xs col-sm-7">
+    		 				<table style="text-align: left">
+    		 					<tr>
+    		 						<td>
+    		 							<p:selectBooleanCheckbox value="#{homeForm.allAccounts}">
+    		 								<p:ajax update="@form" 
+    		 										listener="#{homeController.refresh}" />
+    		 							</p:selectBooleanCheckbox>	
+    		 							<span style="font-size: 9pt; padding-left: 4px; padding-bottom: 4px">All Accounts</span>
+    		 						</td>
+    		 						<td style="padding-left: 16px">
+    		 							<div class="field-container-v">
+									 		<div class="label">Accounts</div>
+									 		<div class="field">
+									 			<commUI:selectoption id="chartAccounts"						 									 
+								 								  	  selectOption="#{homeForm.chartAccounts}"
+								 								      converter="accountConverter" 		
+								 								      disabled="#{homeForm.allAccounts}"						 								   
+								 								      width = "120px">
+								 				
+								 					<p:ajax event="change" update="@form" listener="#{homeController.refresh}" />					      
+								 								      
+								 				</commUI:selectoption>								 								      									 												 						
+									 		</div>							 		
+									 	</div>
+    		 						</td>
+    		 						<td style="padding-left: 16px">
+    		 							<div class="field-container-v">
+									 		<div class="label">Month</div>
+									 		<div class="field">
+									 			<commUI:selectoption id="chartMonths"						 									 
+								 								  	  selectOption="#{homeForm.chartMonths}"
+								 								      converter="chartMonthConverter" 								 								    
+								 								      width = "120px">
+								 				
+								 					<p:ajax event="change" listener="#{homeController.refresh}" update="@form" />				      
+								 								      
+								 				</commUI:selectoption>								 													 					 										 							
+									 		</div>							 		
+									 	</div>
+    		 						</td>
+    		 						<td style="padding-left: 16px">
+    		 							<div class="field-container-v">
+									 		<div class="label">Year</div>
+									 		<div class="field">
+									 			<commUI:selectoption id="chartYears"						 									 
+								 								  	  selectOption="#{homeForm.chartYears}"
+								 								      converter="chartYearConverter" 								 								    
+								 								      width = "120px">
+								 				
+								 					<p:ajax event="change" listener="#{homeController.refresh}" update="@form" />				      
+								 								      
+								 				</commUI:selectoption>									 													 											 						 										 					
+									 		</div>							 		
+									 	</div>
+    		 						</td>
+    		 					</tr>
+    		 				</table>
+    		 			</div>   
+    		 			<div class="visible-xs hidden-sm visible-md visible-lg col-md-5" style="padding-top: 10px">
+    		 				<table width="100%" align="center">
+	    						<tr>
+	    							<td align="center">
+	    								<p:link outcome="accounts">
+	    									<div style="text-align:center;"><h:graphicImage value="../../../resources/images/accounts-32.png" width="32"  alt="Accounts" /></div>
+			                                <div style="text-align:center;padding-top: 2px"><p:outputLabel value="Accounts" /></div>
+	    								</p:link>	    								
+	    							</td>
+	    							<td align="center">
+	    								<p:link outcome="transactions">
+	    									<div style="text-align:center;"><h:graphicImage value="../../../resources/images/transactions-32.png" width="32"  alt="Transactions" /></div>
+			                                <div style="text-align:center; padding-top: 2px"><p:outputLabel value="Transactions" /></div>	
+	    								</p:link>	    								
+	    							</td>
+	    							<td align="center">
+	    								<p:link outcome="billing">
+	    									<div style="text-align:center;"><h:graphicImage value="../../../resources/images/billsetup-32.png" width="32"  alt="Manage Bills" /></div>
+			                                <div style="text-align:center; padding-top: 2px"><p:outputLabel value="Manage Bills" /></div>	
+	    								</p:link>	    								
+	    							</td>
+	    							<td align="center">
+	    								<p:link outcome="planning">
+	    									<div style="text-align:center;"><h:graphicImage value="../../../resources/images/planning-32.png" width="32"  alt="Planning" /></div>
+			                                <div style="text-align:center; padding-top: 2px"><p:outputLabel value="Planning" /></div>	
+	    								</p:link>	    									    								
+	    							</td>
+	    						</tr>	    						
+	    					</table>	    						    				
+    		 			</div>	    		 				 	
+    		 		</div>
+    		 		<div class="row" style="padding-top: 12px">
+    		 			<div class="hidden-xs col-sm-12 col-md-7">
+    		 				<div class="home-chart-container round-corner shadow">
+	    		 				<p:outputLabel id="panelNoChart" value="No data to display for this period"
+		        							   rendered="#{!(homeController.areThereSeries())}" />
+								<p:outputPanel id="panelChart" rendered="#{homeController.areThereSeries()}">
+									<div style="width: 100%; text-align: right">
+										<span>
+											<p:commandLink actionListener="#{homeController.maximizeChart}"
+														   update=":frm-main-dlg"> 
+				                               <h:graphicImage value="../../../resources/images/maximize-16.png" width="12"  alt="Refresh" />								                              
+				                           </p:commandLink>
+			                           </span>
+			                           <p:commandLink actionListener="#{homeController.refresh}" title="Refresh"
+			                                       update="@form"> 
+			                               <h:graphicImage value="../../../resources/images/refresh2-16.png" width="12" />								                              
+			                           </p:commandLink>
+									</div>
+									<p:chart id="linechart" type="line" 
+			                                      model="#{homeForm.linemodel}" 
+			                                      responsive="true"     
+			                                      style="width: 100%;"/>
+		                        </p:outputPanel>
+	                        </div>
+	                        <div class="hidden-xs">
+	                        	<p:panel header="Planning Overview" 
+	                        			 styleClass="panel-planning-overview">
+	                        		<ui:include src="../planning/planning-overview.html" >
+					    		 		<ui:param name="listPlanningValues" value="#{homeForm.listPlanningValues}" />
+					    		 	</ui:include>  
+	                        	</p:panel>	                        	
+	                        </div>
+    		 			</div>    		 			  
+    		 			<div class="col-xs-12 col-sm-12 col-md-5" style="padding-top: 10px;">    	
+    		 				<ui:repeat value="#{homeForm.listPaneAccounts.keySet().toArray()}" var="groupKey">
+    		 					<div class="round-corner shadow">
+	    		 					<div class="round-corner" 
+				        				 style="background-color: #E2EBFC; 
+				        				 	    color: #002776; 
+				        				 	    font-weight: bold;
+				        				 	    padding-top: 4px;
+				        				 	    padding-left: 4px;
+				        				 	    padding-right: 4px">
+				        				 	    
+				        				<table width="100%">
+				        					<tr>
+				        						<td align="left" style="padding-left: 4px">
+				        							<p:outputLabel value="#{groupKey}" />
+				        						</td>
+				        						<td align="right" style="padding-right: 4px">
+				        							<p:selectBooleanCheckbox value="#{homeForm.listPaneAccounts[groupKey].showAll}"
+				        													 rendered="#{homeController.resolveLeastOneHiddenAccount(groupKey)}">
+				        								<p:ajax update="@form" />						 
+				        							</p:selectBooleanCheckbox>				        							
+				        							<span>
+				        								<p:outputLabel value="Show all"
+				        											   styleClass="showAllStyle"	
+				        											   rendered="#{homeController.resolveLeastOneHiddenAccount(groupKey)}" />
+				        							</span>
+				        						</td>			        						
+				        					</tr>
+				        				</table>		        						        				
+				        			</div>
+				        			
+				        			<div style="padding-top: 16px;">
+					        			<div class="container-fluid" style="padding-top: 8px;">
+			    		 					<div class="row">
+			    		 						<ui:repeat var="accBox" value="#{homeForm.listPaneAccounts[groupKey].listAccountBoxes}" varStatus="status">
+			    		 							<div class="col-xs-6 col-sm-4 col-md-6 col-lg-6" 
+			    		 									style="padding-bottom: 22px; display: #{homeController.displayAccountBox(groupKey, accBox.account)?'block':'none'}">
+			    		 								<ui:include src="accountbox.xhtml">
+										    		 		<ui:param name = "borderColor" value="#{accBox.color}" />
+										    		 		<ui:param name = "account" value="#{accBox.account}" />
+										    		 	</ui:include>
+			    		 							</div>
+			    		 						</ui:repeat>	    		 						
+			    		 					</div>
+			    		 				</div>
+			    		 			</div>	
+		    		 				<p:outputPanel rendered="#{homeForm.listPaneAccounts[groupKey].total!=null}">
+			    		 				<div style="padding-left: 3px; padding-right: 3px; padding-top: 3px; padding-bottom: 3px">
+				    		 				<div style="border-top: solid 2pt #e2ebfc; 
+				    		 							text-align: center; width: 100%; padding-top: 5px; 				    		 											    		 						
+				    		 							padding-right: 10px; color: #{homeController.resolveTotalForeColor(homeForm.listPaneAccounts[groupKey].total)};">
+				    		 					<p:outputLabel value="Total: " style="font-weight: normal!important; 
+				    		 								   font-size: 9pt!important;"/>
+				    		 					<p:outputLabel value="#{homeForm.listPaneAccounts[groupKey].total}"
+				    		 								    style="font-weight: normal!important; 
+				    		 								    font-size: 9pt!important;">
+				    		 						<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+				    		 					</p:outputLabel>
+				    		 				</div>
+				    		 			</div>
+			    		 			</p:outputPanel>	
+	    		 				</div>
+	    		 				<div style="padding-top: 20px" /> 
+    		 				</ui:repeat>	 				    		 						 				  		 			    		 				  		 		
+    		 			</div>	
+    		 		</div>
+    		 	</div>    		 	
+    		 </div>	
+    		</p:panel>
+    	</h:form>
+    	<h:outputScript library="js" name="chartsjs.js" />
+    	<h:outputScript library="js" name="homescripts.js" />    
+    </ui:define>    
+</ui:composition>

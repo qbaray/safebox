@@ -1,0 +1,108 @@
+$small_screen: 1200px;
+
+@import "~bootstrap/dist/css/bootstrap.css";
+
+.centered {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  margin-right: -50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.centered-h {
+  position: absolute !important;
+  left: 50% !important;
+  margin-right: -50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.p-messages {
+  width: 60% !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 60px !important;
+  margin-right: -50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+input {
+  border-radius: 4px;
+  border: solid 1pt #CCC;
+}
+
+input:focus {
+  border: solid 1pt #ffffa4;
+}
+button {
+  font-size: 8pt;
+}
+
+.pre-login-page-title {
+  color: #FFF;  
+  font-weight: bold;
+  text-align: center;
+  padding-top: 80px;
+}
+
+.p-menubar-button {
+  color: #FFF!important;
+}
+
+.p-menubar {
+  border: 0px!important;
+  background: transparent!important;
+}  
+
+.p-menuitem-text {
+  font-size: 9pt!important;
+}
+
+.pi-chevron-down {
+  font-size: 6pt!important;
+}
+
+.pi-chevron-right {
+  font-size: 6pt!important;
+}
+
+.p-menuitem-icon {
+  font-size: 8pt!important;
+}
+
+.p-panelmenu  {
+  .p-menuitem-link {
+    padding-left: 45px!important;
+  }  
+}
+
+.p-menubar-root-list {
+  border-radius: 3px;
+  box-shadow: 9px 0 6px -2px #CCC!important;
+}
+
+.page-toolbar-container {
+  position: absolute;
+  top: 64px;
+  right: 20px;
+  padding-right: 8px;
+  @media only screen and (max-width: $small_screen) {    
+    top: 0px;
+  }
+}
+
+.toolbar-btn {
+  background-color: DodgerBlue; 
+  border: none; 
+  color: white; 
+  padding-top: 10px; 
+  padding-bottom: 8px; 
+  padding-left: 11px; 
+  padding-right: 11px; 
+  font-size: 7px; 
+  border-radius: 2px;
+}
+
+.toolbar-btn:hover {
+  background-color: RoyalBlue;
+}

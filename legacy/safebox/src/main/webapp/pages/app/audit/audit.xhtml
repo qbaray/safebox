@@ -1,0 +1,64 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">
+    
+        	<div style="padding-bottom: 6px">                           	
+	           <p:outputLabel value="Inserted by: #{auditForm.auditInsert.insertedBy}"
+	           				  style="font-weight: bold; font-size: 10pt" />
+           	</div>		
+           	<br />	  
+           <div style="border-top: solid 1pt #000000">
+           	<p:dataTable id="audit"
+           				 value="#{auditForm.listAudit}"
+           				 var="audit"
+           				 styleClass="app-datatable"
+		 				 paginator="true"
+		 				 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                     	 rowsPerPageTemplate="10,20,40"
+                     	 rows="#{dataTableSettings.STARTROWS.value}"
+		 				 emptyMessage="No audit">
+		 				 
+		 		<p:column style="width:32px" styleClass="visible-xs">
+		            <p:rowToggler />
+		        </p:column>		 
+		 				 
+           		<p:column headerText="Field" style="width: 100%">
+           		 <p:outputLabel value="#{audit.fieldName}" />
+           		</p:column>		
+           		
+           		<p:column headerText="Old Value" style="width: 100%">
+           		 <p:outputLabel value="#{audit.oldValue}" />
+           		</p:column>
+           			
+           		<p:column headerText="New Value" style="width: 100%">
+           		 <p:outputLabel value="#{audit.newValue}" />
+           		</p:column>	 
+           		
+           		<p:column headerText="Trans. Date" styleClass="hidden-xs" style="width: 100%">
+           		 <p:outputLabel value="#{audit.dateTime}">
+          				<f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+          			</p:outputLabel>
+           		</p:column>
+           		
+           		<p:column headerText="Modified By" styleClass="hidden-xs" style="width: 100%">
+           		 <p:outputLabel value="#{audit.modifiedBy}" />
+           		</p:column>
+           		
+           		<p:rowExpansion>
+           			<div>
+	           			<span style="padding-right: 4px"><p:outputLabel value="Trans. Date:" style="font-weight: bold" /></span>
+	           			<p:outputLabel value="#{audit.dateTime}">
+	           				<f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+	           			</p:outputLabel>
+	           		</div>	
+	           		<div>
+	           			<span style="padding-right: 4px"><p:outputLabel value="Modified By:" style="font-weight: bold" /></span>
+	           			<p:outputLabel value="#{audit.modifiedBy}" />
+	           		</div>	
+           		</p:rowExpansion>
+           		
+           	</p:dataTable>	
+           </div>				  
+        </ui:composition>

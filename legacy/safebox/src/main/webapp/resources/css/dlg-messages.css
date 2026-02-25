@@ -1,0 +1,50 @@
+.dlgMessages .ui-messages-error{
+	-webkit-box-shadow: 4px 4px 9px 0px rgba(136,136,136,1)!important;
+    -moz-box-shadow: 4px 4px 9px 0px rgba(136,136,136,1)!important;
+    box-shadow: 4px 4px 9px 0px rgba(136,136,136,1)!important;
+    background-color: #FFFFFF!important;
+    background: #FFFFFF!important;
+    font-size: 10pt!important;   
+    
+    position: absolute!important;
+	left: 50%!important;
+    margin-right: -50%!important;
+    transform: translate(-50%, -20px)!important;
+    width: 90%!important;
+    z-index: 10!important;
+    opacity: 0.95!important;     
+}
+
+.dlgMessages .ui-messages-info{
+	-webkit-box-shadow: 4px 4px 9px 0px rgba(136,136,136,1)!important;
+    -moz-box-shadow: 4px 4px 9px 0px rgba(136,136,136,1)!important;
+    box-shadow: 4px 4px 9px 0px rgba(136,136,136,1)!important;
+    background-color: #FFFFFF!important;
+    background: #FFFFFF!important;
+    font-size: 10pt!important;
+    
+    position: absolute!important;
+	left: 50%!important;
+    margin-right: -50%!important;
+    transform: translate(-50%, -20px)!important;
+    width: 90%!important;
+    z-index: 10!important;
+    opacity: 0.95!important;
+}
+
+.dlgMessages .ui-messages-warn{
+	-webkit-box-shadow: 4px 4px 9px 0px rgba(136,136,136,1)!important;
+    -moz-box-shadow: 4px 4px 9px 0px rgba(136,136,136,1)!important;
+    box-shadow: 4px 4px 9px 0px rgba(136,136,136,1)!important;
+    background-color: #FFFFFF!important;
+    background: #FFFFFF!important;
+    font-size: 10pt!important;
+    
+    position: absolute!important;
+	left: 50%!important;
+    margin-right: -50%!important;
+    transform: translate(-50%, -20px)!important;
+    width: 90%!important;
+    z-index: 10!important;
+    opacity: 0.95!important;    
+}

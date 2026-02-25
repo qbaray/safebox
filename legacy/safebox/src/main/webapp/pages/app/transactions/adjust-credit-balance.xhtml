@@ -1,0 +1,63 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">    
+    
+    <p:outputPanel id="pnl-trans-inout">    	  
+	   		 <div class="alert alert-warning" 	    		 	  		
+	   		 	  role="alert"
+	   		 	  style="display: #{transactionInOutForm.selectedAccountInOpenPlanning or 
+	    						   (not transactionInOutForm.transIn and transactionInOutForm.transferAccountInOpenPlanning)?'block':'none'}">	   		 	 
+	   		 	<div style="display: #{transactionInOutForm.selectedAccountInOpenPlanning?'block':'none'}">
+	   		 		This transaction will report to current open planning.
+	   		 	</div>
+	   		 	<div style="display: #{not transactionInOutForm.transIn and transactionInOutForm.transferAccountInOpenPlanning?'block':'none'}">
+	   		 		Transfer Account transaction will report to current open planning.
+	   		 	</div>	    		 	
+	   		 </div>
+		</p:outputPanel>
+    
+       	<div class="container-fluid">   	 	    
+			<div class="row">
+				<div class="col-xs-6 col-sm-4">
+					<div class="field-container-v">
+				 		<div class="label">Credit Balance<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<commUI:inputtext id="transCreditBalance" 
+				 							   value="#{transactionInOutForm.amount}"
+						 					   required="true"
+						 					   requiredMessage="Credit Balance is required" 
+						 					   onlyNumbers="true"/>							 					   				 						 									 												 	
+				 		</div>							 		
+				 	</div>
+				</div>
+			</div>			
+			<div class="row">
+				<div class="col-xs-12">
+					<div class="field-container-v">
+				 		<div class="label">Comments</div>
+				 		<div class="field">
+				 			<p:inputText value="#{transactionInOutForm.reason}" />					 									 												 		
+				 		</div>							 		
+				 	</div>
+				</div>
+			</div>			
+			<div style="height: 140px;" />
+			<div class="dlg-buttons-pane" style="text-align: right; width: 100%; padding-bottom: 4px">				
+	       		<p:commandButton value="Save" 
+	      							 styleClass="button-primary"
+	      							 icon="#{appIcons.OK.icon}"
+	      							 actionListener="#{transactionInOutController.save}"
+	           					 update=":frmTransactions:transactions"
+	           					 oncomplete="if(args.addOk){ closeDialog(); PF('wdgTransactions').filter();}" />
+	        		<p:commandButton value="Cancel"
+	      							 immediate="true"
+	      							 oncomplete="closeDialog();"	 
+	      							 styleClass="button-cancel"
+	      							 icon="#{appIcons.CANCEL.icon}" />
+       		</div>
+		</div>	          	      		        			
+        </ui:composition>
+  

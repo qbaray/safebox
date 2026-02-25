@@ -1,0 +1,28 @@
+<div class="login-page-background">
+  <div class="pre-login-page-title">
+    <h3>safebox 5.0</h3>
+  </div> 
+  <div class="centered">    
+    <form [formGroup]="loginForm" (ngSubmit)="onLoginFormSubmit(loginForm.value)">
+      <div class="login-fields-container">
+        <div style="padding-bottom: 12px;">
+          <input type="text" class="form-control" name="userName" placeholder="Username" formControlName="userName">
+        </div>
+        <div style="padding-bottom: 12px;">
+          <input type="password" class="form-control" name="password" placeholder="Password" formControlName="password">
+        </div>
+        <div>
+          <div style="float: right;">
+            <input type="submit" class="btn btn-primary" [disabled]="!loginForm.valid" value="Log In">
+          </div>          
+        </div>
+      </div>                      
+    </form>        
+    <div style="width: 100%; padding-top: 90px;">
+      <button style="width: 100%;" type="button" class="btn btn-warning" [routerLink]="['/register-user']">Register</button>
+    </div>
+    <div style="width: 100%; padding-top: 12px;">
+      <button style="width: 100%;" type="button" class="btn btn-secondary" [routerLink]="['/recover-credentials']">Recover Credentials</button>
+    </div>
+  </div>
+</div>

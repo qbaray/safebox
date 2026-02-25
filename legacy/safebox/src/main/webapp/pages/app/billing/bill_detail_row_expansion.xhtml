@@ -1,0 +1,58 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core" >
+            	 	    
+        	<div class="container-fluid visible-xs">
+				<div class="row">
+					<div class="col-xs-4">
+						<span style="padding-right: 4px"><p:outputLabel value="Amount:" style="font-weight: bold" /></span>
+	          			<p:inputText value="#{bill.amount}" readonly="true">
+	 		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			   
+	 		 			</p:inputText>
+					</div>
+				<div class="col-xs-4">
+					<span style="padding-right: 4px"><p:outputLabel value="Balance:" style="font-weight: bold" /></span>
+	          		<p:inputText value="#{bill.balance}" readonly="true">
+	 		 			<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			   
+	 		 		</p:inputText>
+				</div>
+				<div class="col-xs-4">
+					<span style="padding-right: 4px"><p:outputLabel value="Total:" style="font-weight: bold" /></span>
+	          		<p:inputText value="#{bill.total}" readonly="true">
+	 		 			<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			   
+	 		 		</p:inputText>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xs-6">
+					<span style="padding-right: 4px"><p:outputLabel value="Frequency:" style="font-weight: bold" /></span>
+	       			<p:inputText value="#{bill.frequency.value}" readonly="true"/>
+				</div>
+			</div>
+		</div>	
+		
+		<p:outputPanel rendered="#{bill.listDetails == null or bill.listDetails.isEmpty()}">
+			<p:outputLabel value="No Details have been setup for this Bill" />
+		</p:outputPanel>
+		
+		<p:outputPanel rendered="#{bill.listDetails != null and  !bill.listDetails.isEmpty()}">
+			<div class="container-fluid">
+				<div class="row">
+					<ui:repeat var="detailList" value="#{bill.listDetails}" varStatus="status">
+						<div class="col-xs-6 col-sm-3 col-md-2" style="padding-top: 6px">
+							<div>
+								<p:outputLabel value="#{detailList.detailName}" 
+											   style="font-weight: bold"/>
+							</div>
+							<div>						
+								<p:inputText value="#{detailList.detailValue}"
+											readonly="true" />
+							</div>
+						</div>				
+					</ui:repeat>						
+				</div>
+			</div> 				        
+		</p:outputPanel>	
+        </ui:composition>    

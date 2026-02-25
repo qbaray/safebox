@@ -1,0 +1,101 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">                                        	   
+           <div class="container-fluid">
+           	<div class="row">
+           		<div class="col-xs-12 col-sm-6">
+           			<div class="field-container-v">
+				 		<div class="label">Account Name<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<p:inputText id="accountName" 
+				 						 value="#{editAccountForm.accountName}" 
+				 						 required="true"
+				 						 requiredMessage="Account is required"/>			 										 							
+				 		</div>							 		
+				 	</div>
+           		</div>   
+           		
+           		<div class="col-xs-12 col-sm-6">
+           			<div class="field-container-v">
+				 		<div class="label">Account Type<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<commUI:selectoption id="listAccountTypes"						 									 
+					 							 selectOption="#{editAccountForm.accountTypes}"
+					 							 converter="accountTypeConverter"
+					 							 required="true"
+					 							 requiredMessage="Account Type is required"
+					 							 noSelectionLabel="Select..." >
+                                				 	         
+									<p:ajax event="change" 
+									update=":frm-main-dlg:accountLimit:inputText"/>
+									 	         
+					 		</commUI:selectoption> 
+				 						 						 					 										 					
+				 		</div>							 		
+				 	</div>
+           		</div>
+           	</div>	
+           	<div class="row">
+           		<div class="col-xs-12 col-sm-6">
+           			<div class="field-container-v">
+				 		<div class="label">Account Limit</div>
+				 		<div class="field">
+				 			<commUI:inputtext id="accountLimit" 
+				 							   value="#{editAccountForm.accountLimit}"
+						 					   disabled="#{editAccountForm.accountTypes.selectedValue.hasLimit  eq 'No'}" 
+						 					   onlyNumbers="true"/>				 						 										 						
+				 		</div>
+				 	</div>           			
+           		</div>
+           		<div class="col-xs-12 col-sm-6">
+           			<div class="field-container-v">
+				 		<div class="label">Floor Balance</div>
+				 		<div class="field">
+							<commUI:inputtext id="floorBalance" 
+				 							   value="#{editAccountForm.floorBalance}"						 					    
+						 					   onlyNumbers="true"/>				 							 							 						 										 							
+				 		</div>
+				 	</div>	
+           		</div>
+           	</div>
+           	<div class="row">           		
+           		<div class="col-xs-4 col-sm-3">
+           			<p:selectBooleanCheckbox value="#{editAccountForm.roundUp}" />						
+					<span style="font-size: 9pt; padding-left: 4px; padding-bottom: 4px">Round Up</span>		
+           		</div>
+           		<div class="col-xs-6 col-sm-3">
+           			<p:selectBooleanCheckbox value="#{editAccountForm.hideHome}" />						
+					<span style="font-size: 9pt; padding-left: 4px; padding-bottom: 4px">Hide from Home</span>		
+           		</div>
+           		<div class="col-xs-12 col-sm-6">
+           			<div class="field-container-v">
+				 		<div class="label">Account Group</div>
+				 		<div class="field">		
+				 			<commUI:selectoption id="listGroups"						 									 
+					 								  selectOption="#{editAccountForm.groups}"
+					 								  converter="accountGroupConverter"
+					 								  noSelectionLabel="Select..." />                                				 	         																 						 							 			 							 													 				
+				 		</div>
+				 	</div>	           			
+           		</div>
+           	</div>
+           	<div class="row">	
+           		<div class="col-xs-12 col-sm-12 dlg-buttons-pane">
+           			<p:commandButton value="Save" 
+	           							 styleClass="button-primary"
+	           							 icon="#{appIcons.OK.icon}"
+	           							 actionListener="#{editAccountController.save}"
+	           							 update=":frmAccounts:accounts"
+	           							 oncomplete="if(args.addOk){ closeDialog(); PF('wdgAccounts').filter();}" />
+           			<p:commandButton value="Cancel"
+           							 immediate="true"
+           							 oncomplete="closeDialog();"	 
+           							 styleClass="button-cancel"
+           							 icon="#{appIcons.CANCEL.icon}" />           	
+           		</div>         		           		        		
+           	</div>           	
+           </div>
+        </ui:composition>    

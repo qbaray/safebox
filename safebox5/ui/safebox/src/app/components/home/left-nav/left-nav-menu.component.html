@@ -1,0 +1,15 @@
+<div class="left-nav" [leftNavDynamicHeight]>
+    <div style="height: 40px;" class="btn-home-containier">
+        <div style="float: left;" class="btn-home">
+            <span>
+                <i class="pi pi-home" style="font-size: 7pt; color: red; padding-right: 4px;"></i>
+            </span>
+            <span><a href="#" [routerLink]="['/home']" style="color: #000; text-decoration: none;">Home</a></span>
+        </div>
+        <div style="float: Right;" class="btn-home">
+            <span><a href="#" [routerLink]="['/user-login']" style="color: #000; text-decoration: none;">Logout</a></span>
+            <span><i class="pi pi-sign-out" style="font-size: 7pt; color: red; padding-left: 4px;"></i></span>
+        </div>
+    </div>    
+    <p-panelMenu [model]="items" [style]="{'width':'100%', 'border-radious': '3px'}"></p-panelMenu>
+</div>

@@ -1,0 +1,108 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">      	 	    
+
+	<p:outputPanel id="pnlAccountInPlanningMessage" rendered="#{runAutoPayForm.accountsInPlanning}">
+		<div class="alert alert-danger" role="alert">
+			<div>
+				<STRONG>Warning</STRONG>
+			</div>
+			<div>
+				One or more selected accounts belong to an active Planning. 
+				A different account needs to be selected or Planning needs to be closed before proceeding with a Bill payment 
+			</div>
+		</div>
+	</p:outputPanel>
+		
+		<p:dataTable id="autpPayBills"
+					 widgetVar="wdgAutoPayBills"
+					 value="#{runAutoPayForm.autoPayBills}"
+	 		 		 var="autoPayBill"
+	 		 		 rowKey="#{autoPayBill.bill.id}"
+	 		 		styleClass="app-datatable"
+	 		 		emptyMessage="No auto-pay bills found"
+	 		 		rowIndexVar="rowIndex">   
+	 		
+	 		<p:column width="32" styleClass="visible-xs">
+	            <p:rowToggler />
+	        </p:column>
+	 		 		 		 					   		 					   		 					      		 				  		 					      		 	 		 		
+			<p:column headerText="#{componentController.mobileView?'Desc':'Description'}" styleClass="col-default col-width-100" >
+				<p:outputLabel value="#{autoPayBill.bill.description}" 
+	 		 				   styleClass="cell-default" />
+	 		</p:column>  
+	 		 			
+	 		<p:column headerText="Amount" styleClass="col-default col-width-100 hidden-xs" >
+	 			<p:outputLabel value="#{autoPayBill.bill.amount}" 
+	 		 				   styleClass="cell-right" >
+	 		 		<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			   
+	 			</p:outputLabel>
+			</p:column> 
+	 		 			
+			<p:column headerText="Balance" styleClass="col-default col-width-100 hidden-xs" >
+				<p:outputLabel value="#{autoPayBill.bill.balance}" 
+	 		 				   styleClass="cell-right" >
+					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			   
+				</p:outputLabel>
+			</p:column> 
+	 		 			
+			<p:column headerText="Total" styleClass="col-default col-width-100" >
+				<p:outputLabel value="#{autoPayBill.bill.total}" 
+							   styleClass="cell-right" >
+					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			   
+				</p:outputLabel>
+			</p:column>  
+	 		 			
+	 		<p:column headerText="#{componentController.mobileView?'Due':'Next Due Date'}" styleClass="col-default col-width-100 hidden-xs" >
+				<p:outputLabel value="#{autoPayBill.bill.nextDueDate}" 
+	 		 				   styleClass="cell-center" >
+					<f:convertDateTime pattern="MM/dd/yyyy" />	   
+				</p:outputLabel>
+			</p:column> 
+	 		 			
+	 		<p:column headerText="Frequency" styleClass="col-default col-width-100 hidden-xs" >
+				<p:outputLabel value="#{autoPayBill.bill.frequency.value}" 
+	 		 				   styleClass="cell-center" />
+	 		</p:column>
+	 		
+	 		<p:column headerText="#{componentController.mobileView?'Account':'Payment Account'}" styleClass="col-default col-width-100" >
+				<commUI:selectoption id="autoPayAccount"						 									 
+									 selectOption="#{autoPayBill.listPayFromAccounts}"
+									 converter="accountConverter"
+									 required="true" 
+									 requiredMessage="Payment Account is required" >
+									 
+					<p:ajax event="change" listener="#{runAutoPayController.checkAccountsInPlanning}" 
+							update=":frm-main-dlg:pnlAccountInPlanningMessage :frm-main-dlg:btpPayAutoBills"/>
+										 
+				</commUI:selectoption>
+	 		</p:column>		 			    		 			
+	
+			<p:rowExpansion>
+	 			<ui:include src="auto-pay-bill-expansion.xhtml">
+	 		 		<ui:param name="bill" value="#{autoPayBill.bill}" />
+	 		 	</ui:include>    		 					           				
+	        </p:rowExpansion>
+	        		  		 			    		 			
+	</p:dataTable>
+
+	<div style="padding-top: 6px" />	
+        	<div class="dlg-buttons-pane" style="text-align: right; width: 100%; padding-bottom: 4px">
+        		<p:commandButton id="btpPayAutoBills" 
+        						 value="Pay Bills" 
+       							 styleClass="button-primary"
+       							 disabled="#{runAutoPayForm.accountsInPlanning}"
+       							 icon="#{appIcons.OK.icon}"  />
+	           					 
+         		<p:commandButton value="Cancel"
+       							 immediate="true"
+       							 oncomplete="closeDialog();"	 
+       							 styleClass="button-cancel"
+       							 icon="#{appIcons.CANCEL.icon}" />
+        	</div> 
+        	       		        	
+</ui:composition>
+   

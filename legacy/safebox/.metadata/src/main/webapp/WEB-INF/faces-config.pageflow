@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf14650551357240" configfile="/safebox/src/main/webapp/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="*" id="pf14956571111850" outlinks="pf14956571111851 pf14956571111852 pf14956571111853 pf14956571111854 pf14956571111855 pf14956571111856 pf14956571111857 pf14956571111858 pf14956571111859 pf149565711118510" path="*"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/home/home.xhtml" id="pf149565711118511" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf14956571111851" path="/pages/app/home/home.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/account/accounts.xhtml" id="pf149565711118512" referenceLink="//@navigationRule.0/@navigationCase.1/@toViewId|" inlinks="pf14956571111852" path="/pages/app/account/accounts.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/accounttype/accounttypes.xhtml" id="pf149565711118513" referenceLink="//@navigationRule.0/@navigationCase.2/@toViewId|" inlinks="pf14956571111853" path="/pages/app/accounttype/accounttypes.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/transactions/transactions.xhtml" id="pf149565711118514" referenceLink="//@navigationRule.0/@navigationCase.3/@toViewId|" inlinks="pf14956571111854" path="/pages/app/transactions/transactions.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/transcategories/transcategories.xhtml" id="pf149565711118515" referenceLink="//@navigationRule.0/@navigationCase.4/@toViewId|" inlinks="pf14956571111855" path="/pages/app/transcategories/transcategories.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/transdescription/transdescs.xhtml" id="pf149565711118616" referenceLink="//@navigationRule.0/@navigationCase.5/@toViewId|" inlinks="pf14956571111856" path="/pages/app/transdescription/transdescs.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/billing/bills.xhtml" id="pf149565711118617" referenceLink="//@navigationRule.0/@navigationCase.6/@toViewId|" inlinks="pf14956571111857" path="/pages/app/billing/bills.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/accountgroups/accountgroups.xhtml" id="pf149565711118618" referenceLink="//@navigationRule.0/@navigationCase.7/@toViewId|" inlinks="pf14956571111858" path="/pages/app/accountgroups/accountgroups.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/passcode/setupPasscode.xhtml" id="pf149565711118619" referenceLink="//@navigationRule.0/@navigationCase.8/@toViewId|" inlinks="pf14956571111859" path="/pages/app/passcode/setupPasscode.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/app/planning/planning.xhtml" id="pf149565711118620" referenceLink="//@navigationRule.0/@navigationCase.9/@toViewId|" inlinks="pf149565711118510" path="/pages/app/planning/planning.xhtml"/>
+  <links id="pf14956571111851" target="pf149565711118511" source="pf14956571111850" outcome="home" redirect="true"/>
+  <links id="pf14956571111852" target="pf149565711118512" source="pf14956571111850" outcome="accounts" redirect="true"/>
+  <links id="pf14956571111853" target="pf149565711118513" source="pf14956571111850" outcome="accounttypes" redirect="true"/>
+  <links id="pf14956571111854" target="pf149565711118514" source="pf14956571111850" outcome="transactions" redirect="true"/>
+  <links id="pf14956571111855" target="pf149565711118515" source="pf14956571111850" outcome="transcategories" redirect="true"/>
+  <links id="pf14956571111856" target="pf149565711118616" source="pf14956571111850" outcome="transdescs" redirect="true"/>
+  <links id="pf14956571111857" target="pf149565711118617" source="pf14956571111850" outcome="billing" redirect="true"/>
+  <links id="pf14956571111858" target="pf149565711118618" source="pf14956571111850" outcome="accountgroups" redirect="true"/>
+  <links id="pf14956571111859" target="pf149565711118619" source="pf14956571111850" outcome="setuppasscode" redirect="true"/>
+  <links id="pf149565711118510" target="pf149565711118620" source="pf14956571111850" outcome="planning" redirect="true"/>
+</pageflow:Pageflow>

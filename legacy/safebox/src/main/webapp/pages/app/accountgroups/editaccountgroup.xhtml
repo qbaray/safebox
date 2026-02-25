@@ -1,0 +1,34 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">                          	
+           <div class="container-fluid">
+           	<div class="row">
+           		<div class="col-xs-12 col-sm-12">
+           			<div class="field-container-v">
+				 		<div class="label">Group Name<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<p:inputText id="groupname" 
+				 						 value="#{newAccountGroupForm.groupName}" 
+				 						 required="true"
+				 						 requiredMessage="Group Name is required"/>			 										 							
+				 		</div>							 		
+				 	</div>
+           		</div>              		
+           		<div class="col-xs-12 col-sm-12 dlg-buttons-pane">
+           			<p:commandButton value="Save" 
+	           							 styleClass="button-primary"
+	           							 icon="#{appIcons.OK.icon}"
+	           							 actionListener="#{newAccountGroupController.save}"
+	           							 update=":frmAccountGroup:accountGroups"
+	           							 oncomplete="if(args.addOk){ closeDialog(); PF('wdgAccountGroups').filter();}" />
+           			<p:commandButton value="Cancel"
+           							 immediate="true"
+           							 oncomplete="closeDialog();"	 
+           							 styleClass="button-cancel"
+           							 icon="#{appIcons.CANCEL.icon}" />           	
+           		</div>         		           		        		
+           	</div>
+           </div>
+        </ui:composition>

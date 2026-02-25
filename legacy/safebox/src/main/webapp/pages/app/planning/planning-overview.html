@@ -1,0 +1,19 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">
+
+	<div class="container-fluid">
+ 		<div class="row">
+ 			<ui:repeat var="planDay" value="#{listPlanningValues}">
+	 			<div class="col-xs-6 col-sm-4 col-md-3 col-lg-3" style="padding-bottom: 8px">
+	 				<ui:include src="plan-day-display.xhtml">
+	 					<ui:param name="planDay" value="#{planDay}" />
+	 				</ui:include>
+	 			</div>
+	 		</ui:repeat>	
+ 		</div>
+ 	</div>		    	          	    		     	                                                    
+</ui:composition>            
+

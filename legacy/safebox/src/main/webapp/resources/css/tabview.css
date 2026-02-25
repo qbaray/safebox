@@ -1,0 +1,24 @@
+.ui-tabs{   
+     padding: 0px!important;
+     border-bottom: 0px!important;     
+}
+
+.ui-tabs-nav{     
+    background-color: #FFFFFF!important;    
+}
+.ui-tabs-panel{    
+    padding-left: 1px!important;
+    padding-right: 1px!important;  
+    padding-top: 1px!important;  
+    padding-bottom: 1px!important;  
+    border: 0px!important;    
+    background-color: #FFFFFF!important;
+}
+
+.tabtitle{
+       
+}
+
+.tabtitle:hover{
+    
+}

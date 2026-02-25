@@ -1,0 +1,30 @@
+<div class="register-user-background">
+  <div class="pre-login-page-title">
+    <h3>Register User</h3>
+  </div>
+  <div class="centered">
+    <form [formGroup]="registerUserForm" (ngSubmit)="onRegisterUserFormSubmit(registerUserForm.value)">
+      <div style="padding-bottom: 12px;">
+        <input type="text" class="form-control" name="firstName" placeholder="Fisrt Name" formControlName="firstName">
+      </div>
+      <div style="padding-bottom: 12px;">
+        <input type="text" class="form-control" name="lastName" placeholder="Last Name" formControlName="lastName">
+      </div>
+      <div style="padding-bottom: 12px;">
+        <input type="email" class="form-control" name="email" placeholder="Email Address" formControlName="email">
+      </div>
+      <div style="padding-bottom: 12px;">
+        <input type="text" class="form-control" name="userName" placeholder="Username" formControlName="userName">
+      </div>
+      <div style="padding-bottom: 12px;">
+        <input type="password" class="form-control" name="password" placeholder="Password" formControlName="password">
+      </div>
+      <div style="float: right;">
+        <input type="submit" class="btn btn-primary" [disabled]="!registerUserForm.valid" value="Register">
+      </div> 
+    </form>
+    <div style="float: left;">
+      <a class="btn btn-link" [routerLink]="['/user-login']">Cancel</a>
+    </div> 
+  </div>
+</div>

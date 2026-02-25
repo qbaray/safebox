@@ -1,0 +1,156 @@
+<ui:composition template="/WEB-INF/templates/mainapptemplate.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">               
+    
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{transCategoryController.initializeForm()}" />		    
+	</f:metadata>
+    
+    <ui:define name="main_app">    	    	   	
+    	<h:form id="frmCategories">    		
+    		<p:panel styleClass="panel-page-container">
+    		 <f:facet name="header">
+    		 	Categories    		 	
+    		 </f:facet>
+    		 <div>    		 	
+    		 	<div class="tool-items-container">
+    		 		<table style="width: 100%;">
+    		 			<tr>  
+    		 				<td class="hidden-xs">
+    		 					<p:inputText id="globalFilter-outside" 					            			
+					            			 placeholder="Serach"
+					            			 onkeyup="onDataTableFilterKeyUp(this, 'frmCategories:transCategories:globalFilter')" />
+    		 				</td>  		 				
+    		 				<td align="right" style="padding-right: 8px">
+    		 					<commUI:selectoption id="statusOptions"						 									 
+					 								  selectOption="#{transCategoryForm.selectOptions}"
+					 								  converter="statusOptionConverter"
+					 								  width="120px">
+                                				 	         
+									<p:ajax event="change" 
+	 								 		 oncomplete="clearDataTableFilter('frmCategories:selectOptions', 'frmCategories:transCategories:globalFilter')" 
+	 								 		 listener="#{transCategoryController.refresh}" 
+	 								 		 update=":frmCategories:transCategories :frmCategories:globalFilter-outside :frmCategories:btnAdd" />		 												 					                              				 	        
+                                				 	         
+					 			</commUI:selectoption> 					 			    		 					
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton id="btnAdd" icon="#{appIcons.NEW.icon}"
+    		 						 title="New Category"
+    		 						 actionListener="#{transCategoryController.onNew}"
+    		 						 update=":frm-main-dlg"
+    		 						 disabled="#{not transCategoryForm.addEnabled}"
+    		 						 styleClass="tool-item" />
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton icon="#{appIcons.REFRESH.icon}"
+    		 						 actionListener="#{transCategoryController.refresh}"
+    		 						 update="transCategories"
+    		 						 title="Refresh"
+    		 						 styleClass="tool-item" /> 
+    		 				</td>
+    		 			</tr>
+    		 		</table>    		 		 		 							 				
+    		 	</div>
+    		 	<div style="padding-top: 8px ">    		
+    		 		<p:dataTable id="transCategories"
+    		 					 widgetVar="wdgTransCategories"
+    		 					  value="#{transCategoryForm.listTransCategories}"
+    		 					  var="transCategory"
+    		 					  selectionMode="single"
+    		 					  selection="#{transCategoryForm.selectedCategory}"
+    		 					  rowKey="#{transCategory.id}"
+    		 					  styleClass="app-datatable"
+    		 					  paginator="true"
+    		 					  paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         		  rowsPerPageTemplate="10,20,40"
+                         		  rows="#{dataTableSettings.STARTROWS.value}"
+    		 					  emptyMessage="No Categories entered yet"
+    		 					  filteredValue="#{transCategoryForm.filteredTransCategories}"
+    		 					  rowIndexVar="rowIndex">   
+    		 					  
+    		 			<f:facet name="header">    		
+    		 				<div style="text-align: right; padding-bottom: 4px"> 				
+					            <p:inputText id="globalFilter" 
+					            			 onkeyup="PF('wdgTransCategories').filter()"
+					            			 placeholder="Serach"
+					            			 style="width: 1px!important;visibility: hidden!important;" />
+				            </div>			 
+				        </f:facet>		   		 					      		 				 
+    		 					      		 	
+    		 			<p:ajax event="filter" ignoreAutoUpdate="true" />		      		 	
+    		 					      		 					 
+    		 			<p:column headerText="Category" styleClass="col-default col-width-80"
+    		 					  sortBy="#{transCategory.category}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{transCategory.category}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transCategory.category}" styleClass="cell-default" />
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="is System" styleClass="col-center col-width-15"
+    		 					  sortBy="#{transCategory.system?'Yes':'No'}"    		 					 
+    		 					  filterMatchMode="contains"
+    		 					  filterBy="#{transCategory.system?'Yes':'No'}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transCategory.system?'Yes':'No'}" styleClass="cell-center" />    		 					
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="In/Out" styleClass="col-center col-width-15"
+    		 					  sortBy="#{transCategory.inOut.value}"    		 					 
+    		 					  filterMatchMode="contains"
+    		 					  filterBy="#{transCategory.inOut.value}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{transCategory.inOut.value}" styleClass="cell-center" />    		 						
+    		 			</p:column>    		 			
+    		 			<p:column width="50" styleClass="col-center">
+    		 				<div>
+	    		 				<p:menuButton value="" styleClass="menu-cell-buttons" >
+	    		 					<p:menuitem value="Edit Category" 
+	    		 								icon="#{appIcons.EDIT.icon}" 
+	    		 								actionListener="#{transCategoryController.onEdit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		rendered="#{transCategoryForm.selectOptions.selectedValue eq 'CURRENT'}"
+    		 							   		styleClass="cell-menuitem" />
+	    		 					<p:menuitem value="Inactivate Category" 
+	    		 								icon="#{appIcons.DELETE.icon}" 
+	    		 								rendered="#{transCategoryForm.selectOptions.selectedValue eq 'CURRENT'}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{transCategoryController.onDelete(rowIndex)}"
+    		 							   		update=":frmCategories:transCategories"
+    		 							   		oncomplete="PF('wdgTransCategories').filter();">
+    		 							<p:confirm header="Inactivate Category" message="Confirm mark this Category as inactive?" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+	    		 					<p:menuitem value="Recover Category" 
+	    		 								icon="#{appIcons.RECOVER.icon}" 
+	    		 								rendered="#{transCategoryForm.selectOptions.selectedValue eq 'DELETED'}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{transCategoryController.onRecover(rowIndex)}"
+    		 							   		update=":frmCategories:transCategories"
+    		 							   		oncomplete="PF('wdgTransCategories').filter();">
+    		 							   <p:confirm header="Recover Category" message="Confirm recover this Category?" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+							        <p:menuitem value="View Audit" icon="#{appIcons.AUDIT.icon}"
+							        			actionListener="#{transCategoryController.openAudit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		styleClass="cell-menuitem" />						        
+							    </p:menuButton>
+							</div>        		 				
+    		 			</p:column>    		 			    		 			
+    		 		</p:dataTable>
+    		 		<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+    		 			<div style="text-align: center">
+    		 				<p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes button-primary" icon="#{appIcons.OK.icon}"/>
+				        	<p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no button-cancel" icon="#{appIcons.CANCEL.icon}" />
+    		 			</div>				        
+				    </p:confirmDialog>
+    		 	</div>
+    		 </div>	
+    		</p:panel>
+    	</h:form>      	 	  	    	    	 
+    </ui:define>    
+</ui:composition>

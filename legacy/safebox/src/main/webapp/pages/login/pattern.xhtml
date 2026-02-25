@@ -1,0 +1,137 @@
+<ui:composition template="/WEB-INF/templates/login_template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">
+    
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{loginController.initController()}" />
+	</f:metadata>
+    
+    <ui:define name="login_mode">	    	  
+    	<div id="login-container" style="background-image: url('../../resources/images/bg3.jpg');
+           			background-repeat: no-repeat;
+           			background-size: 100% 100%;
+           			text-align: center">
+           <div style="padding-top: 5%">
+           	<table align="center" width="100%">
+           		<tr>
+           			<td align="center" width="100%">
+           				<div id="form-container">			 	
+				           	<table align="center" width="100%">
+				           		<tr>
+				           			<td valign="middle" align="center" width="100%">		           			
+										<h:form id="frm-pattern">												
+											<!--  <input type="text" id="tscw" /> -->
+											<div style="text-align: center; padding-bottom: 5px">												
+												<h1 style="color: #FFFFFF">
+													safebox <span class="app-version">#{mainPageForm.version}</span>
+													<span id="ajaxstatus" style="display: none">
+														<i class="fa fa-spinner fa-spin" style="font-size: 22pt; color: #FFFFFF" />
+													</span>
+												</h1>
+											</div>
+											<div>
+												<p:outputLabel id="invalidPatterMsg" value="#{loginForm.invalidPatterMessage}" style="fonr-size: 10pt; color: #FFFFFF" />
+											</div>
+											<div style="width: 100%; text-align: right; margin-bottom: -20px">
+												<p:commandLink actionListener="#{loginController.goUserPass}"
+										 				 	    update="@form"																
+							 				 					immediate="true"> 
+	                                                  <h:graphicImage name="images/keyboard-24.png" />
+	                                             </p:commandLink>
+											</div>>					
+											<div id="divloginpattern" style="background-color: transparent;" />	
+											<div style="padding-top: 25px">
+										 		<p:commandButton value="Register"											 					
+											 					actionListener="#{loginController.goRegister}"
+							 				 					update="@form"
+											 					immediate="true"
+																styleClass="button-register" />
+										 	</div>
+										 	<div style="padding-top: 15px">
+										 		<p:commandButton value="Forgot Passpwrd"											 					
+											 					actionListener="#{loginController.goResetPass}"
+							 				 					update="@form"									
+											 					immediate="true"
+																styleClass="button-resetpassword" />
+										 	</div>
+										 	<p:remoteCommand name="validateUserPatter" actionListener="#{loginController.patternLogin}" update="frm-pattern:invalidPatterMsg"/>
+										</h:form>						
+				           			</td>
+				           		</tr>
+				           	</table>
+			           	</div>		           	
+           			</td>
+           		</tr>
+           	</table>	      
+           </div>	     		           				         	       				        	     		    	    	  	                 
+	   </div> 	    		   
+	   <script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>	   
+	   <h:outputStylesheet library="patternLock" name="patternLock.css" target="body" />
+       <h:outputScript library="patternLock" name="patternLock.js" target="body" /> 
+	   <script>
+		   try{
+		    	$(document).ready(function(){	  
+		    		try{
+			    		var lock = new PatternLock("#divloginpattern",{lineOnMove:true,onDraw:function(pattern){
+				    		validateUserPatter([{name: 'userpattern', value: lock.getPattern()}]);        			
+				            lock.reset();
+				        	},radius:14,margin:15,matrix:[4,4]});
+		    		}catch(err){
+		    			alert(err);
+		    		}
+		    		
+		    		setupBackground();
+		    		
+		    		$(window).resize(function() {
+		    			setupBackground();	
+		    		});
+		    	});
+	   	}catch(err2){
+	   		alert(err2);
+	   	}
+	   	
+	   	function setupBackground(){	  
+	   		try{
+		   		if($("#login-container").length){
+	    			$("#login-container").height($(window).height());
+	    		}else{
+	    			alert("login-container not loaded");
+	    		}
+	   		}catch(err){
+	   			alert(err);
+	   		}	
+	   		
+	   		try{
+	   			var scw = $(window).width();
+	   			//$("#tscw").val(scw);
+	   			if($("#form-container").length){
+	   				if(scw >= 1200){
+	   					$("#form-container").width($(window).width() * 20 / 100);	
+	   				}else if(scw >= 992){
+	   					$("#form-container").width($(window).width() * 30 / 100);
+	   				}else if(scw >= 899){
+	   					$("#form-container").width($(window).width()   * 30 / 100);	   					
+	   				}else if(scw >= 768){
+	   					$("#form-container").width($(window).width()  * 40 / 100);	   					
+	   				}else if(scw >= 678){
+	   					$("#form-container").width($(window).width()   * 40 / 100);	   					
+	   				}else if(scw >= 577){
+	   					$("#form-container").width($(window).width()   * 50 / 100);	   					
+	   				}else if(scw >= 525){
+	   					$("#form-container").width($(window).width()   * 60 / 100);	   					
+	   				}else if(scw >= 392){
+	   					$("#form-container").width($(window).width()   * 70 / 100);	   					
+	   				}else{
+	   					$("#form-container").width($(window).width() * 80 / 100);	
+	   				}
+	   			}
+	   		}catch(err){
+	   			alert(err);
+	   		}
+	   	}
+	   </script>
+    </ui:define>    
+</ui:composition>

@@ -1,0 +1,64 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">
+	
+	<div class="div-plan-day" style="background: #{planDay.transactionInTime==0?'#fdfdac':'#FFFFFF'}">
+		<div style="border-bottom: solid 1pt #666666">
+			<p:outputLabel value="#{planDay.date}" style="font-weight: bold">
+				<f:convertDateTime pattern="MM/dd/yyyy"/>
+			</p:outputLabel>
+		</div>
+		<div style="padding-top: 2px; width: 100%">
+			<table style="width: 100%">
+				<tr>
+					<td style="padding-right: 2px">
+						<p:outputLabel value="Available: "/>
+					</td>
+					<td style="white-space: nowrap;" align="right">
+						<p:outputLabel value="#{planDay.availableAmount}" 
+									   style="color: #{planDay.availableAmount >= 0?'black':'red'}">
+							<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+						</p:outputLabel>
+					</td>
+				</tr>
+				<tr>
+					<td style="padding-right: 2px">
+						<p:outputLabel value="Deposit: "/>
+					</td>
+					<td style="white-space: nowrap;" align="right">
+						<p:outputLabel value="#{planDay.deposit}" 
+									   style="color: #{planDay.deposit >= 0?'black':'red'}">
+							<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+						</p:outputLabel>
+					</td>
+				</tr>
+				<tr>
+					<td style="padding-right: 2px">
+						<p:outputLabel value="Spent: "/>
+					</td>
+					<td style="white-space: nowrap;" align="right">
+						<p:outputLabel value="#{planDay.spentAmount}" 
+									   style="color: #{planDay.spentAmount >= 0?'black':'red'}">
+							<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+						</p:outputLabel>
+					</td>
+				</tr>
+				<tr style="border-top: solid 1pt #f66e55;">
+					<td style="padding-right: 4px; padding-top: 4px">
+						<p:outputLabel value="Balance: " style="font-weight: bold" />
+					</td>
+					<td style="padding-top: 4px; white-space: nowrap;" align="right">
+						<p:outputLabel value="#{planDay.balance}" 
+									   style="font-weight: bold; 
+									   		  color: #{planDay.balance >= 0?'black':'red'}">
+							<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />
+						</p:outputLabel>
+					</td>
+				</tr>
+			</table>							
+		</div>		
+	</div>    	          	    		     	                                                     
+</ui:composition>            
+

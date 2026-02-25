@@ -1,0 +1,305 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">      	 	    
+        	<div class="container-fluid">
+    				<div class="row">
+    					<div class="col-xs-12 col-sm-6">
+    						<div class="field-container-v">
+						 		<div class="label">Linked to Account</div>
+						 		<div class="field">
+						 			<commUI:selectoption id="linkedToAccounts"						 									 
+					 								  	  selectOption="#{editBillForm.linkedToAccounts}"
+					 								      converter="accountConverter" 
+					 								      noSelectionLabel="Select..."/>
+						 		</div>							 		
+						 	</div>
+    					</div>
+    					<div class="col-xs-12 col-sm-6">
+    						<div class="field-container-v">
+			 		<div class="label">Description<span class="field-required">*</span></div>
+			 		<div class="field">
+			 			<p:inputText value="#{editBillForm.description}"
+			 					     required="true"
+			 					     requiredMessage="Description is required" />			 										 							
+			 		</div>							 		
+			 	</div>
+    					</div>
+    				</div>
+    				<div class="row">
+    					<div class="col-xs-12 col-sm-6">
+    						<div class="field-container-v">
+			 		<div class="label">Amount</div>
+			 		<div class="field">
+			 			<commUI:inputtext id="billAmount" 
+				 						   value="#{editBillForm.amount}"
+						 				   required="true"
+						 				   requiredMessage="Amount is required" 
+						 				   onlyNumbers="true"/>			 						 										 							
+			 		</div>							 		
+			 	</div>
+    					</div>
+    					<div class="col-xs-12 col-sm-6">
+    						<div class="field-container-v">
+			 		<div class="label">Balance</div>
+			 		<div class="field">
+			 			<commUI:inputtext id="billBalance" 
+				 						   value="#{editBillForm.balance}"
+						 				   onlyNumbers="true"/>			 										 							
+			 		</div>							 		
+			 	</div>
+    					</div>
+    				</div>
+    				<div class="row">
+    					<div class="col-xs-12 col-sm-6">
+    						<div class="field-container-v">
+			 		<div class="label">Next Due Date<span class="field-required">*</span></div>
+			 		<div class="field">
+			 			<commUI:dateselection id="nextDueDate"
+				 							   value="#{editBillForm.nextDueDate}" >
+				 							   
+				 				<p:ajax event="dateSelect"
+		                                listener="#{editBillController.calculateDays12}"
+		                                update="frm-main-dlg:pnlbiweeklydays frm-main-dlg:pnlLimitBillPayments"/>
+		                                
+		                        <p:ajax event="change"
+		                                listener="#{editBillController.calculateDays12}"
+		                                update="frm-main-dlg:pnlbiweeklydays frm-main-dlg:pnlLimitBillPayments"/>			  
+   		 						 		 
+				 		</commUI:dateselection>						 						
+			 		</div>							 		
+			 	</div>
+    					</div>
+    					<div class="col-xs-12 col-sm-6">
+    						<div class="field-container-v">
+						 		<div class="label">Default Payment Account</div>
+						 		<div class="field">
+						 			<commUI:selectoption id="dfltPayAccount"						 									 
+					 								  	  selectOption="#{editBillForm.defaultPayAccount}"
+					 								      converter="accountConverter" 
+					 								      noSelectionLabel="Select..."/>
+						 		</div>							 		
+						 	</div>
+    					</div>    					
+    				</div>
+    				<div class="row">
+    					<div class="col-xs-12 col-sm-6">
+    						<div>
+	    						<div class="field-container-v">
+							 		<div class="label">Frequency<span class="field-required">*</span></div>
+							 		<div class="field">
+							 			<commUI:selectoption id="selectFrequency"						 									 
+						 								  	  selectOption="#{editBillForm.billFrequency}"
+						 								      converter="billFrequencyConverter" 
+						 								      noSelectionLabel="Select...">
+						 								      
+						 					<p:ajax event="change" 
+						 							update="frm-main-dlg:pnlbiweeklydays 
+						 									frm-main-dlg:pnlLimitBillPayments" 
+						 							listener="#{editBillController.calculateDays12}" />			      
+						 								      
+						 				</commUI:selectoption>				 														 											 						
+							 		</div>							 		
+							 	</div>
+							 </div>
+							 <div style="padding-top: 4px">
+							 	<p:selectBooleanCheckbox value="#{editBillForm.automatic}" />
+							 	<span style="font-size: 9pt; padding-left: 4px; padding-bottom: 4px">Automatic Payments</span>
+							 </div>	
+    					</div>
+    					<div class="col-xs-12 col-sm-6"> 
+    						<p:panel id="pnlbiweeklydays" styleClass="pnl-in-dlg">
+    							<div class="container-fluid">
+    								<div class="row">
+    									<div class="col-xs-6">
+    										<div class="field-container-v">
+    											<table>
+    												<tr>
+    													<td>
+    														<div class="label" 
+										 			 style="color: #{editBillForm.billFrequency.selectedValue eq billFrequency.TWICE_MONTH?'#000000':'#CCCCCC'}">Day 1
+										 			 </div>
+    													</td>
+    													<td>
+    														<span class="field-required" style="display: #{editBillForm.billFrequency.selectedValue eq billFrequency.TWICE_MONTH?'block':'none'}">*</span>
+    													</td>
+    												</tr>
+    											</table>											 		
+							 		<div class="field">
+							 			<commUI:inputtext id="day1" 
+								 						   value="#{editBillForm.day1}"
+										 				   required="#{editBillForm.billFrequency.selectedValue eq billFrequency.TWICE_MONTH}"
+										 				   requiredMessage="Day 1 is required" 
+										 				   onlyNumbers="true"
+										 				   disabled="#{not (editBillForm.billFrequency.selectedValue eq billFrequency.TWICE_MONTH)}"/>											 				   							 												 						
+							 		</div>							 		
+							 	</div>
+    									</div>
+    									<div class="col-xs-6">
+    										<div class="field-container-v">
+							 		<table>
+    												<tr>
+    													<td>
+    														<div class="label" 
+										 			 style="color: #{editBillForm.billFrequency.selectedValue eq billFrequency.TWICE_MONTH?'#000000':'#CCCCCC'}">Day 2
+										 			 </div>
+    													</td>
+    													<td>
+    														<span class="field-required" style="display: #{editBillForm.billFrequency.selectedValue eq billFrequency.TWICE_MONTH?'block':'none'}">*</span>
+    													</td>
+    												</tr>
+    											</table>
+							 		<div class="field">
+							 			<commUI:inputtext id="day2" 
+								 						   value="#{editBillForm.day2}"
+										 				   required="#{editBillForm.billFrequency.selectedValue eq billFrequency.TWICE_MONTH}"
+										 				   requiredMessage="Day 2 is required" 
+										 				   onlyNumbers="true"
+										 				   disabled="#{not (editBillForm.billFrequency.selectedValue eq billFrequency.TWICE_MONTH)}"/>			 										 							
+							 		</div>							 		
+							 	</div>
+    									</div>
+    								</div>
+    							</div>
+    						</p:panel>         						   						        					
+    					</div>
+    				</div>
+    				<div class="row">
+    					<div class="col-xs-12">
+    						<p:panel id="pnlLimitBillPayments" styleClass="pnl-in-dlg">
+	    						<div class="container-fluid">
+	    							<div class="row">
+	    								<div class="col-xs-12 col-sm-4">
+				    						<div class="field-container-v">
+				    							<div class="label">
+				    								<p:selectBooleanCheckbox id="chkLimitBillPayments"				    														 
+				    														 disabled="#{not editBillForm.limitBillPaymentsEnabled}"
+				    														 value="#{editBillForm.limitBillPaymentsSelected}" >
+				    														 
+														<p:ajax event="change"
+																listener="#{editBillController.checkLimitPaymentFieldsEnabled}" 
+														        update="frm-main-dlg:pnlLimitBillPayments" />    														 
+				    														 
+				    								</p:selectBooleanCheckbox>
+				    								<span style="font-size: 9pt; 
+				    									  padding-bottom: 4px;
+				    									  color: #{editBillForm.limitBillPaymentsEnabled?'#000000':'#CCCCCC'}">
+				    									  Limit Bill Payments
+				    								</span>
+				    							</div>
+				    							<div class="field">
+										 			<commUI:selectoption id="limitBillPayments"						 									 
+									 								  	  selectOption="#{editBillForm.limitBillPaymentOptions}"
+									 								      converter="limitBillPaymentsConverter" 
+									 								      filter="false"
+									 								      disabled="#{not editBillForm.limitBillPaymentsSelected or 
+									 								      			  not editBillForm.limitBillPaymentsEnabled}">
+									 								      
+														<p:ajax event="change"
+																listener="#{editBillController.checkLimitPaymentFieldsEnabled}" 
+																update="frm-main-dlg:pnlLimitBillPayments" />					 								      
+									 				</commUI:selectoption>				 														 											 						
+										 		</div>
+				    						</div>    						
+				    					</div>
+				    					<div class="col-xs-12 col-sm-3">
+				    						<div class="field-container-v">
+				    							<table>
+				    								<tr>
+				    									<td>
+				    										<div class="label"
+							    								  style="color: #{editBillForm.amountOPaymentsEnabled and 
+							    								 				 editBillForm.limitBillPaymentsSelected and 
+							    								 				 editBillForm.limitBillPaymentsEnabled?'#000000':'#CCCCCC'}">
+							    								
+							    								Amt. Pymts.
+							    							  </div>
+				    									</td>
+				    									<td>
+				    										<span class="field-required" 
+							    									  style="padding-left: 0px; display: #{editBillForm.amountOPaymentsEnabled and
+																 				   		editBillForm.limitBillPaymentsSelected and
+																 				   		editBillForm.limitBillPaymentsEnabled?'block':'none'}">*</span>
+				    									</td>
+				    									<td style="padding-left: 6px">
+				    										<span class="badge" 
+						    									  style="background: #426075;
+						    									  		 display: #{editBillForm.amountOPaymentsEnabled and
+																 				   		editBillForm.limitBillPaymentsSelected and
+																 				   		editBillForm.limitBillPaymentsEnabled?'block':'none'}">
+																<p:outputLabel value="#{editBillForm.currentPayments}" />
+															</span>
+				    									</td>
+				    								</tr>
+				    							</table>				    												    												    												    						
+				    							<div class="field">
+				    								<commUI:inputtext id="amountOfPayments" 
+											 						   value="#{editBillForm.amountOfPayments}"
+											 						   disabled="#{not editBillForm.amountOPaymentsEnabled or 
+											 						   			   not editBillForm.limitBillPaymentsSelected or 
+											 						   			   not editBillForm.limitBillPaymentsEnabled}"							 				   
+													 				   onlyNumbers="true"
+													 				   required="#{editBillForm.amountOPaymentsEnabled and
+													 				   			   editBillForm.limitBillPaymentsSelected and
+													 				   			   editBillForm.limitBillPaymentsEnabled}">
+													 				   			   
+														<p:ajax event="change" 
+																listener="#{editBillController.onAmountOfPaymentsChange}"
+																update="frm-main-dlg:pnlLimitBillPayments" />													 				   			   
+													 				   			   
+													 </commUI:inputtext>																										 				   													 				   					 							 														 											 						
+										 		</div>
+				    						</div>
+				    					</div>				    					
+				    					<div class="col-xs-12 col-sm-4">
+				    						<div class="field-container-v">
+				    							<table>
+				    								<tr>
+				    									<td>
+				    										<div class="label"
+							    								 style="color: #{editBillForm.limitBillPaymentsEnabled and 
+							    								 				 editBillForm.limitBillPaymentsSelected?'#000000':'#CCCCCC'}">
+							    								 Termination Date							    								 
+							    							</div>
+				    									</td>
+				    									<td>
+				    										<span class="field-required"
+						    								 	   style="padding-left: 0px; display: #{editBillForm.terminationDateEnabled and
+										 							   			   	 editBillForm.limitBillPaymentsEnabled?'block':'none'}">*</span>
+				    									</td>
+				    								</tr>
+				    							</table>				    							
+				    							<div class="field">
+													<commUI:dateselection id="terminationDate"
+																		   disabled="#{not editBillForm.terminationDateEnabled or
+																		   			   not editBillForm.limitBillPaymentsEnabled}"
+								 							   			   value="#{editBillForm.terminationDate}"
+								 							   			   required="#{editBillForm.terminationDateEnabled and
+								 							   			   			   editBillForm.limitBillPaymentsEnabled}" />					 							 														 											 						
+										 		</div>
+				    						</div>
+				    					</div>
+	    							</div>
+	    						</div>
+	    					</p:panel>	
+    					</div>
+    				</div>
+    			</div>
+    		<div style="padding-top: 6px" />	
+        	<div class="dlg-buttons-pane" style="text-align: right; width: 100%; padding-bottom: 4px">
+        		<p:commandButton value="Save" 
+       							 styleClass="button-primary"
+       							 icon="#{appIcons.OK.icon}"
+	           					 actionListener="#{editBillController.save}"
+	           					 update=":frmBills:bills"
+	           					 oncomplete="if(args.addOk){ closeDialog(); PF('wdgBills').filter();}" />
+         		<p:commandButton value="Cancel"
+       							 immediate="true"
+       							 oncomplete="closeDialog();"	 
+       							 styleClass="button-cancel"
+       							 icon="#{appIcons.CANCEL.icon}" />
+        	</div>       		        	
+        </ui:composition>
+   

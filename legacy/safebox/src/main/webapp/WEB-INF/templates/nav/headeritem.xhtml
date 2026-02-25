@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+	<h:body>
+	    <ui:composition> 
+	    	<div id="div-#{icon}_#{text}"  
+	    		 style="padding-left: 8px!important; 
+	    		 		border-left: 0px!important">
+	    	<table id="#{icon}_#{text}" border="0" style="border: 0px">
+	    		<tr style="border: 0px">
+	    			<td id="td_#{icon}_#{text}" width="18"	    				
+	    				style="border: 0px;">	    					
+	    					   	<img src="../../../resources/images/#{icon} " width="12" />
+	    					   </td>
+	    			<td align="left" style="padding-left: 8px; border: 0px; font-size: 10pt">#{text}</td>
+	    		</tr>
+	    	</table>
+	    	</div>  	    		     	                                                     
+	    </ui:composition>            
+	</h:body>
+</html>
+

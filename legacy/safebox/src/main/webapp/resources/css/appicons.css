@@ -1,0 +1,119 @@
+.refresh-16 {        
+	background-image: url("#{resource['images/refresh-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.new-16 {        
+	background-image: url("#{resource['images/new-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.transaction-16 {        
+		background-image: url("#{resource['images/transaction-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.search-16 {        
+		background-image: url("#{resource['images/search-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.ok-16 {        
+		background-image: url("#{resource['images/ok-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.date-refresh-16 {        
+	background-image: url("#{resource['images/date-refresh-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.pay-16 {        
+	background-image: url("#{resource['images/pay-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.deposit-32 {        
+	background-image: url("#{resource['images/deposit-32.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:32px;
+        width:32x;	        
+}
+
+.withdraw-32 {        
+	background-image: url("#{resource['images/withdraw-32.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:32px;
+        width:32x;	        
+}
+
+.exit-16 {        
+	background-image: url("#{resource['images/exit-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.void-trans-16 {        
+	background-image: url("#{resource['images/void-trans-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.login-16 {        
+	background-image: url("#{resource['images/login-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.cancel-16 {        
+	background-image: url("#{resource['images/cancel-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.accounts-black-16 {        
+	background-image: url("#{resource['images/accounts-black-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.question-32 {        
+	background-image: url("#{resource['images/question-32.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:32px;
+        width:32px;	        
+}

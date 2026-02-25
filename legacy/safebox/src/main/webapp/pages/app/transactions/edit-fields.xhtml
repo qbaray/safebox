@@ -1,0 +1,50 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">       	 	    
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-xs-6">
+						<div class="field-container-v">
+					 		<div class="label">Conf. Number</div>
+					 		<div class="field">
+					 			<p:inputText value="#{editFieldsForm.confNumber}" />					 											 												 					
+					 		</div>							 		
+					 	</div>
+					</div>
+				</div>
+				<div class="row">	
+					<div class="col-xs-12">
+						<div class="field-container-v">
+					 		<div class="label">Trans. Notes</div>
+					 		<div class="field">
+					 			<p:inputTextarea value="#{editFieldsForm.transNotes}" />					 											 												 					
+					 		</div>							 		
+					 	</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12">
+						<p:selectBooleanCheckbox value="#{editFieldsForm.reportPlanning}" />
+						<span>
+							<p:outputLabel value="Report Planning" />
+						</span>
+					</div>
+				</div>
+			</div> 
+			<div class="dlg-buttons-pane">
+        		<p:commandButton value="Save" 
+       							 styleClass="button-primary"
+       							 icon="#{appIcons.OK.icon}"
+	           					 actionListener="#{editFieldsController.save}"
+	           					 update=":frmTransactions:transactions"
+	           					 oncomplete="if(args.addOk){ closeDialog(); PF('wdgTransactions').filter();}" />
+         		<p:commandButton value="Cancel"
+       							 immediate="true"
+       							 oncomplete="closeDialog();"	 
+       							 styleClass="button-cancel"
+       							 icon="#{appIcons.CANCEL.icon}" />
+        	</div>          	      		        			
+        </ui:composition>
+ 

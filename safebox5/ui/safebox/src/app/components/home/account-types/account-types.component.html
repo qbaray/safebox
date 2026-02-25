@@ -1,0 +1,28 @@
+            
+<div class="page-toolbar-container" *ngIf="toolbarShown">
+    <span style="display: inline-block; padding-right: 4px;">
+        <button class="btn btn-primary" type="button" 
+                data-bs-toggle="offcanvas" 
+                data-bs-target="#filter" 
+                aria-controls="offcanvasRight">
+                <i class="fa fa-filter"></i>
+        </button>
+    </span>    
+</div> 
+
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="filter" aria-labelledby="filterLabel">
+  <div class="offcanvas-header" style="border-bottom: solid 1pt #CCC;">
+    <h5 id="filterLabel">Filter</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    ...
+  </div>
+</div>
+
+<div>
+    <table class="table table-striped table-hover">
+        
+    </table>
+</div>

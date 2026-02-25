@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:o="http://omnifaces.org/ui"
+	  xmlns:pe="http://primefaces.org/ui/extensions"
+	  xmlns:safebox="http://java.sun.com/jsf/composite/components/safebox"
+	  xmlns:f="http://java.sun.com/jsf/core">
+    <h:head>
+        <title>safebox #{mainPageForm.version}</title>   
+                
+        <h:outputStylesheet library="bootstrap" name="css/bootstrap.min.css" />
+        
+        <h:outputStylesheet library="css" name="appstyle.css"  />
+        <h:outputStylesheet library="css" name="appicons.css"  />
+        <h:outputStylesheet library="css" name="app-messages.css"  />     
+        <h:outputStylesheet library="css" name="dlg-messages.css"  />
+        <h:outputStylesheet library="css" name="dialog.css"  />               
+        <h:outputStylesheet library="css" name="datatable.css"  />        
+        <h:outputStylesheet library="css" name="accordion.css"  />
+        <h:outputStylesheet library="css" name="mobile-style.css"  />           
+        <h:outputStylesheet library="css" name="custom-input.css"  />
+        <h:outputStylesheet library="css" name="chartstyle.css"  />
+        
+        <h:outputScript library="js" name="jsFunctions.js" />                        
+        <h:outputScript library="bootstrap" name="js/bootstrap.min.js" />
+        
+        <h:outputScript library="jquery-ui" name="jquery-ui.js" />
+        
+        <h:outputScript library="primefaces-extensions" name="primefaces-extensions.js"/>	
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>    
+        
+        <script>
+	        var timeoutCount =  0;
+	        var setpattern;
+	
+	        $( document ).ready(function() {	        		        		       	        
+	        	
+	        	$(window).resize(function() {	            	
+	        		setScreenWidthValue();
+	            });	    
+	        	
+	        	setClientTime();
+	        	
+	        	setScreenWidthValue();
+	        });		
+	        
+	        function setClientTime(){	        	
+	        	var objCliTime = document.getElementById("frm-client-time:appClientTime:clientTime");
+	        	var dt = new Date();	        	
+	        	$(objCliTime).val((dt.getMonth() + 1) + "/" + dt.getDate() + "/" + dt.getFullYear() +" " + dt.getHours() + ":" + dt.getMinutes() + ":" + dt.getSeconds());
+	        	$(objCliTime).change();
+	        }
+	        	       
+	        function setScreenWidthValue(){
+	        	var scWObj = document.getElementById("frmViewPort:vpWidth");
+        		$(scWObj).val($(window).width());
+        		var btn = document.getElementById("frmViewPort:btnHiddenUpdater");
+        		$(btn).click();
+	        }
+	        
+	        function onAjaxStart(){
+	        	try{
+	        		if($("#ajaxstatus").length){
+	        			$("#ajaxstatus").show();
+	        		}
+	        	}catch(err){
+	        		alert(err);
+	        	}
+	        }
+	        
+	        function onAjaxStop(){
+	        	try{
+	        		if($("#ajaxstatus").length){
+	        			$("#ajaxstatus").hide();
+	        		}
+	        	}catch(err){
+	        		alert(err);
+	        	}
+	        }
+	        
+	        function refreshPage(){
+	        	location.reload();
+	        }
+	        
+	        function closeDialog(){	        	
+	        	PF('#{mainPageForm.pageDialog.widgetVar}').hide();	
+			}
+	        
+	        function resolveDialogSize(dlg, innerContainer){
+	        	var dlgObj = document.getElementById(dlg.id);	        										  
+	        	
+	        	var dlgContainer = document.getElementById(innerContainer);
+	        	
+	        	if($(dlgObj).height() > $(window).height()){
+	        		$(dlgObj).height($(window).height() - 20);	
+	        		$(dlgContainer).height($(dlgObj).height()-65);
+	        	}
+	        	
+	        	$(dlgObj).css('position','absolute');
+	        	$(dlgObj).css('top',(($(window).height() - $(dlgObj).height())/2) + "px");	        	
+	        	if(812 > $(window).width()){
+	        		$(dlgObj).width($(window).width() * 92 / 100);	        		
+	        		$(dlgObj).css('left',(($(window).width() - $(dlgObj).width())/2) + "px");
+	        	}			     	        
+			}	    
+	        
+	        function onDataTableFilterKeyUp(obj, globalFilterId){
+	        	var globalFilter = document.getElementById(globalFilterId);
+    			$(globalFilter).val($(obj).val());
+    			$(globalFilter).keyup();
+	        }
+	        
+	        function clearDataTableFilter(externalFilterId, globalFilterId){
+	        	var externalInput = document.getElementById(externalFilterId);	        
+	        	var globalFilter = document.getElementById(globalFilterId);	        
+	        	$(externalInput).val("");
+	        	$(globalFilter).val($(externalInput).val());
+	        	$(globalFilter).keyup();
+	        }
+	     </script>    
+    </h:head>
+    <h:body>     
+    	<o:importConstants type="#{appUI.statusOptionPath}" var="statusOption" />
+    	<o:importConstants type="#{appUI.billFrequencyPath}" var="billFrequency" />
+    	<o:importConstants type="#{appUI.iconsPath}" var="appIcons" />
+    	<o:importConstants type="#{appUI.dataTableSettingsPath}" var="dataTableSettings" />
+    	<o:importConstants type="#{appUI.billToDatePath}" var="billToDate" />
+    	<o:importConstants type="#{appUI.logInModePath}" var="logInMode" />    	    	
+    	    	
+    	<!-- Form to control screen size changes -->
+    	<h:form id="frmViewPort" style="display: none">			
+    		<p:commandButton id="btnHiddenUpdater" value="hidden updater" process="@form" update="@form" />
+			<p:inputText id="vpWidth" value="#{sessionViewForm.screenWidth}" />			
+		</h:form>            	    	
+    	
+    	<h:form id="frm-client-time" style="display: none">	
+    		<safebox:clienttime id ="appClientTime" value="#{appSession.clientTime}" />
+    	</h:form>
+    	
+    	<div id="divHeader1" class="header1 visible-xs visible-sm" style="width: 100%; text-align: right; padding-right: 20px; padding-bottom: 10px">
+    		<form id="frmpay" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">                                              
+                <table width="100%">
+                	<tr>
+                		<td align="left" 
+                			style="padding-left: 10px; 
+                				   padding-top: 4px;">
+                			<a href="http://www.radibits.com/safebox"                 			                 			  
+                			   class="visible-xs header1-text">
+                			   	www.radibits.com/safebox
+                			</a>
+                		</td>
+                		<td align="right">
+                			
+                		</td>
+                	</tr>
+                </table>                
+            </form>    		
+    	</div>    	
+    	<ui:insert name="content">
+    		Empty page
+    	</ui:insert>
+    	<p:ajaxStatus onstart="onAjaxStart();" onsuccess="onAjaxStop();" onerror="onAjaxStop();" />
+    	
+    	<h:form id="frmPollSession">
+	    	<p:poll listener="#{sessionController.keepUserSessionAlive()}"
+	        		interval="#{session.maxInactiveInterval - 10}" />
+    	</h:form>
+    	
+    	<h:form id="frmErrorPopupMessage">
+    		<p:dialog id="dlgPopupErrorMessage"
+    				  widgetVar="wdgPopupMessageDialog"
+    				  closeOnEscape="true"
+    				  header="Error"
+    				  modal="true"
+    				  resizable="false" >    				 
+					<table>		                
+	                    <tr>
+	                        <td>
+	                            <f:verbatim rendered="#{messageService.isInfo(messageForm.message)}">
+	                                <i class="fa fa-info-circle icon-info"/>
+	                            </f:verbatim>
+	                            <f:verbatim rendered="#{messageService.isWarn(messageForm.message)}">
+	                                <i class="fa fa-exclamation-triangle icon-warn"/>
+	                            </f:verbatim>
+	                            <f:verbatim rendered="#{messageService.isError(messageForm.message)}">
+	                                <i class="fa fa-minus-circle icon-error"/>
+	                            </f:verbatim>
+	                        </td>
+	                        <td>
+	                            <p:outputLabel value="#{messageForm.message.detail}" escape="false"/>
+	                        </td>
+	                    </tr>		                
+		            </table>
+		            <div class="button">
+		                <p:commandButton type="button"
+		                                 value="Ok"
+		                                 icon="ui-icon-check"
+		                                 onclick="PF('wdgPopupMessageDialog').hide(); return false;"/>
+		            </div>    				  
+    				  
+    		</p:dialog>
+    	</h:form>
+    </h:body>
+</html>

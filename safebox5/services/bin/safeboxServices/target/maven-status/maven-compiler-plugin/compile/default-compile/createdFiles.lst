@@ -1,0 +1,6 @@
+com\safebox\services\model\EmailTemplateAttributes.class
+com\safebox\services\controller\UserController.class
+com\safebox\services\model\EmailTemplate$1.class
+com\safebox\services\UserService.class
+com\safebox\services\model\EmailTemplate.class
+com\safebox\services\EmailService.class

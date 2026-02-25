@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:f="http://java.sun.com/jsf/core">
+	<h:body>
+	    <ui:composition> 	    		    	
+	    	<div style="padding-bottom: 6px">
+	    		<p:commandLink id="btnAccountTxns#{account.id}" actionListener="#{accountController.goAccountTransactions(account.id)}">
+			    	<div class="round-corner account-box" style="border: solid 1pt #{borderColor};">
+			    		<div style="padding-top: 6px; 
+			    					padding-bottom: 6px;
+			    					padding-left: 8px;
+			    					padding-right: 4px;
+			    					color: #FFFFFF; 
+			    					font-size: 9pt;
+			    					background-color: #{borderColor}">
+			    			<p:outputLabel value="#{account.name}"
+			    						   style="font-size: 8pt"	 />		  		    					     							 
+			    		</div>
+			    		<div style="padding-top: 8px; padding-bottom: 8px; color: #{borderColor}">
+			    			<table style="width: 100%;">
+			    				<tr>
+			    					<td align="center" style="font-size: 13pt">
+			    						<p:outputLabel value="#{account.availableBalance}" 
+			    									   style="font-size: 13pt!important; font-weight: normal"	>
+			    							<f:convertNumber currencySymbol="$" groupingUsed="true"
+	                     									 maxFractionDigits="2" type="currency" />
+			    						</p:outputLabel>
+			    					</td>
+			    				</tr>
+			    			</table>
+			    			<div style=" padding-top: 6px;text-align: center" />
+			    			<table align="center" style="width: 100%; text-align: center">
+			    				<tr>
+			    					<td align="right" style="padding-right: 6px">
+			    						<p:outputLabel value="Type:"
+			    									   style="font-size: 8pt" />
+			    					</td>
+			    					<td align="left">
+			    						<p:outputLabel value="#{account.accountType.type}"
+			    									   style="font-size: 8pt" /> 
+			    					</td>
+			    				</tr>
+			    				<tr>
+			    					<td align="right" style="padding-right: 6px">
+			    						<p:outputLabel value="Floor:"
+			    									   style="font-size: 8pt" />
+			    					</td>
+			    					<td align="left">
+			    						<p:outputLabel value="#{account.floorBalance}"
+			    									   style="font-size: 8pt">
+											<f:convertNumber currencySymbol="$" groupingUsed="true"
+	                     									 maxFractionDigits="2" type="currency" />		    									   
+			    						</p:outputLabel>
+			    					</td>
+			    				</tr>
+			    				<tr>
+			    					<td align="right" style="padding-right: 6px">
+			    						<p:outputLabel value="Real:"
+			    									   style="font-size: 8pt" />
+			    					</td>
+			    					<td align="left">
+			    						<p:outputLabel value="#{account.realBalance}"
+			    									   style="font-size: 8pt">
+			    							<f:convertNumber currencySymbol="$" groupingUsed="true"
+	                     									 maxFractionDigits="2" type="currency" />			   
+			    						</p:outputLabel>
+			    					</td>
+			    				</tr>
+			    				<tr>
+			    					<td align="right" style="padding-right: 6px">
+			    						<p:outputLabel value="Limit:  "
+			    									   rendered="#{account.accountLimit>0}"	
+			    									   style="font-size: 8pt" />
+			    					</td>
+			    					<td align="left">
+			    						<p:outputLabel value="#{account.accountLimit}"
+			    									   rendered="#{account.accountLimit>0}"		
+			    									   style="font-size: 8pt">
+			    							<f:convertNumber currencySymbol="$" groupingUsed="true"
+	                     									 maxFractionDigits="2" type="currency" />			   
+			    						</p:outputLabel>
+			    					</td>
+			    				</tr>
+			    				<tr>
+			    					<td align="right" style="padding-right: 6px">
+			    						<p:outputLabel value="Used: "
+			    									   rendered="#{account.accountLimit>0}"	
+			    									   style="font-size: 8pt" />
+			    					</td>
+			    					<td align="left">
+			    						<p:outputLabel value="#{accountController.resolveUsedPercValue(account.usedPercentage)}"
+			    									   rendered="#{account.accountLimit>0}"	
+			    									   style="font-size: 8pt" />
+			    					</td>
+			    				</tr>
+			    			</table>
+			    		</div>
+			    	</div>	
+			    </p:commandLink>	
+	    	</div>  	    		     	                                                     
+	    </ui:composition>            
+	</h:body>
+</html>
+

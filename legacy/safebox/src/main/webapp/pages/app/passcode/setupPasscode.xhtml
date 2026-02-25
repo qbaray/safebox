@@ -1,0 +1,71 @@
+<ui:composition template="/WEB-INF/templates/mainapptemplate.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">               
+     
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{setupPasscodeController.initializeForm()}" />
+	</f:metadata> 
+        
+    <ui:define name="main_app">    	    	   	
+    	<h:form id="frmSetupPasscode">
+    		<p:panel styleClass="panel-page-container">
+	    		 <f:facet name="header">
+	    		 	Setup Passcode  		 	
+	    		 </f:facet>
+	    		 <div>
+	    		 	<table align="center" width="100%">
+	    		 		<tr>
+	    		 			<td valign="middle" align="center" width="100%">
+	    		 				<div id="divSetupPasscode" 
+	    		 		 			 class="setup-passcode" />
+	    		 			</td>
+	    		 		</tr>
+	    		 	</table>
+	    		 	<div class="dlg-buttons-pane">
+	    		 		<p:commandButton value="Save" 
+	           							 styleClass="button-primary"
+	           							 icon="#{appIcons.OK.icon}"
+	           							 actionListener="#{setupPasscodeController.save}"
+	           							 oncomplete="if(args.resetPattern){resetPattern();}" />
+	    		 	</div>	    		 	
+	    		 </div>
+    		</p:panel> 
+    		<p:remoteCommand name="getNewPattern" 
+    						 actionListener="#{setupPasscodeController.checkNewPattern}"
+    						 oncomplete="if(args.resetPattern){resetPattern();}" />
+    	</h:form>	    	
+    	<script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>	   
+	   <h:outputStylesheet library="patternLock" name="patternLock.css" target="body" />
+       <h:outputScript library="patternLock" name="patternLock.js" target="body" /> 
+       <script>
+       var setupPattern;
+       
+       	try{
+       		$(document).ready(function(){
+       			try{
+		    		setupPattern = new PatternLock("#divSetupPasscode",{lineOnMove:true,onDraw:function(pattern){
+		    			getNewPattern([{name: 'newpattern', value: setupPattern.getPattern()}]);        						            
+			        	},radius:14,margin:15,matrix:[4,4]});
+	    		}catch(err){
+	    			alert(err);
+	    		}	    			    		
+       		});
+       	}catch(e){
+       		alert(e);
+       	}
+       	
+       	function resetPattern(){
+       		try{
+       			setupPattern.reset();	
+       		}catch(e){
+       			alert(e);
+       		}
+		}
+       	
+       </script>
+    </ui:define>    
+</ui:composition>

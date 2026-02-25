@@ -1,0 +1,276 @@
+<ui:composition template="/WEB-INF/templates/mainapptemplate.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">               
+    
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{billController.initializeForm()}" />		    
+	</f:metadata>
+    
+    <ui:define name="main_app">        	        	        	   
+    	<h:form id="frmBills">    		
+    		<p:panel styleClass="panel-page-container">
+    		 <f:facet name="header">
+    		 	Billing  		 	
+    		 </f:facet>
+    		 <div>
+    		 	<div class="tool-items-container">
+    		 		<table style="width: 100%;">
+    		 			<tr>  
+    		 				<td class="hidden-xs">
+    		 					<p:inputText id="globalFilter-outside" 					            			
+					            			 placeholder="Serach"
+					            			 onkeyup="onDataTableFilterKeyUp(this, 'frmBills:bills:globalFilter')" />
+    		 				</td>  		 				
+    		 				<td align="right" style="padding-right: 8px">
+    		 					
+    		 					<commUI:selectoption id="statusOptions"						 									 
+					 								  selectOption="#{billForm.statusOptions}"
+					 								  converter="statusOptionConverter"
+					 								  width="120px">
+                                				 	         
+									<p:ajax event="change" 
+	 								 		 oncomplete="clearDataTableFilter('frmBills:globalFilter-outside', 'frmBills:bills:globalFilter')" 
+	 								 		 listener="#{billController.refresh}" 
+	 								 		 update=":frmBills:bills :frmBills:globalFilter-outside :frmBills:btnAdd :frmBills:btnCycleClosing :frmBills:btnRunAutoPayment" />		 												 					                              				 	        
+                                				 	         
+					 			</commUI:selectoption>     		 					    		 					
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton id="btnAdd" icon="#{appIcons.NEW.icon}"
+    		 						 title="New Bill"
+    		 						 actionListener="#{billController.onNew}"
+    		 						 update=":frm-main-dlg"
+    		 						 disabled="#{not billForm.addEnabled}"
+    		 						 styleClass="tool-item" />
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton id="btnCycleClosing" icon="#{appIcons.CYCLE_CLOSING.icon}"
+    		 						 title="Set Credit Card Cycle Closing Bill"
+    		 						 disabled="#{not billForm.addEnabled}"
+    		 						 styleClass="tool-item" />
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton id="btnRunAutoPayment" icon="#{appIcons.RUN_AUTO_PAYMENT.icon}"
+    		 						 title="Run Automatic Payments"
+    		 						 actionListener="#{billController.onRunAuto}"
+    		 						 update=":frm-main-dlg"
+    		 						 disabled="#{billController.runAutomaticPaymentsDisabled}"
+    		 						 styleClass="tool-item" />
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton icon="#{appIcons.REFRESH.icon}"
+    		 						 actionListener="#{billController.refresh}"
+    		 						 update="bills"
+    		 						 title="Refresh"
+    		 						 styleClass="tool-item" /> 
+    		 				</td>
+    		 			</tr>
+    		 		</table>    		 		 		 							 				
+    		 	</div>
+    		 	<div class="bill-to-date-selection">
+    		 		<table>
+    		 			<tr>
+    		 				<td>
+    		 					<p:selectOneRadio id="billToDate" value="#{billForm.displayBillToDate}" columns="2" styleClass="radioButton" >
+    		 						<p:ajax event="change" update="@form" 
+    		 								listener="#{billController.refresh}" 
+    		 								oncomplete="clearDataTableFilter('frmBills:globalFilter-outside', 'frmBills:bills:globalFilter');" />	
+			    		 			<f:selectItem itemLabel="#{billToDate.ALL.value}" itemValue="#{billToDate.ALL}" />    		 			
+			    		 			<f:selectItem itemLabel="#{billToDate.TODATE.value}" itemValue="#{billToDate.TODATE}" />
+			    		 		</p:selectOneRadio>
+    		 				</td>
+    		 				<td>
+    		 					<commUI:dateselection id="toBillDate"
+						 							   value="#{billForm.toDate}"
+						 							   disabled="#{billForm.displayBillToDate eq billToDate.ALL}">
+						 							   
+						 				<p:ajax event="dateSelect"    		 							   
+			                                listener="#{billController.refresh}"
+    		 						 		update=":frmBills:bills"
+    		 						 		oncomplete="clearDataTableFilter('frmBills:globalFilter-outside', 'frmBills:bills:globalFilter');" />
+    		 						 		
+				                        <p:ajax event="change"
+				                                listener="#{billController.refresh}"
+	    		 						 		update=":frmBills:bills"
+	    		 						 		oncomplete="clearDataTableFilter('frmBills:globalFilter-outside', 'frmBills:bills:globalFilter');" />			  
+	    		 						 		 
+						 		</commUI:dateselection>    		 					
+    		 				</td>    		 				
+    		 			</tr>
+    		 		</table>
+				</div>
+    		 	<div style="padding-top: 8px ">    		
+    		 		<p:dataTable id="bills"
+    		 					 widgetVar="wdgBills"
+    		 					  value="#{billForm.listBills}"
+    		 					  var="bill"
+    		 					  selectionMode="single"
+    		 					  selection="#{billForm.selectedBill}"
+    		 					  rowKey="#{bill.id}"
+    		 					  styleClass="app-datatable"
+    		 					  paginator="true"
+    		 					  paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         		  rowsPerPageTemplate="10,20,40"
+                         		  rows="#{dataTableSettings.STARTROWS.value}"
+    		 					  emptyMessage="No bills entered yet"
+    		 					  filteredValue="#{billForm.filteredBills}"
+    		 					  rowIndexVar="rowIndex">   
+    		 					  
+    		 			<f:facet name="header">    		
+    		 				<div style="text-align: right; padding-bottom: 4px"> 				
+					            <p:inputText id="globalFilter" 
+					            			 onkeyup="PF('wdgBills').filter()"
+					            			 placeholder="Serach"
+					            			 style="width: 1px!important;visibility: hidden!important;" />
+				            </div>			 
+				        </f:facet>		   		 					      		 				 
+    		 					      		 	
+    		 			<p:ajax event="filter" ignoreAutoUpdate="true" />	
+    		 			
+    		 			<p:ajax event="rowToggle" listener="#{billController.onRowExpanded}" />
+    		 			
+    		 			<p:column width="32">
+				            <p:rowToggler />
+				        </p:column>		      		 	
+    		 					      		 					 
+    		 			<p:column headerText="#{componentController.mobileView?'Desc':'Description'}" styleClass="col-default col-width-100"
+    		 					  sortBy="#{bill.description}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{bill.description}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{bill.description}" 
+    		 							   styleClass="cell-default"
+    		 							   style="color: #{billController.resolveCellColor(rowIndex)}" />
+    		 			</p:column>  
+    		 			
+    		 			<p:column headerText="Amount" styleClass="col-default col-width-100 hidden-xs"
+    		 					  sortBy="#{bill.amount}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{bill.amount}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{bill.amount}" 
+    		 							   styleClass="cell-right"
+    		 							   style="color: #{billController.resolveCellColor(rowIndex)}">
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			   
+    		 				</p:outputLabel>
+    		 			</p:column> 
+    		 			
+    		 			<p:column headerText="Balance" styleClass="col-default col-width-100 hidden-xs"
+    		 					  sortBy="#{bill.balance}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{bill.balance}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{bill.balance}" 
+    		 							   styleClass="cell-right"
+    		 							   style="color: #{billController.resolveCellColor(rowIndex)}">
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			   
+    		 				</p:outputLabel>
+    		 			</p:column> 
+    		 			
+    		 			<p:column headerText="Total" styleClass="col-default col-width-100"
+    		 					  sortBy="#{bill.total}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{bill.total}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{bill.total}" 
+    		 							   styleClass="cell-right"
+    		 							   style="color: #{billController.resolveCellColor(rowIndex)}">
+    		 					<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			   
+    		 				</p:outputLabel>
+    		 			</p:column>  
+    		 			
+    		 			<p:column headerText="#{componentController.mobileView?'Due':'Next Due Date'}" styleClass="col-default col-width-100"
+    		 					  sortBy="#{bill.nextDueDate}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{bill.nextDueDate}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{bill.nextDueDate}" 
+    		 							   styleClass="cell-center"
+    		 							   style="color: #{billController.resolveCellColor(rowIndex)}">
+    		 					<f:convertDateTime pattern="MM/dd/yyyy" />	   
+    		 				</p:outputLabel>
+    		 			</p:column> 
+    		 			
+    		 			<p:column headerText="Frequency" styleClass="col-default col-width-100 hidden-xs"
+    		 					  sortBy="#{bill.frequency}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{bill.frequency}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{bill.frequency.value}" 
+    		 							   styleClass="cell-center"
+    		 							   style="color: #{billController.resolveCellColor(rowIndex)}" />
+    		 			</p:column>		 			    		 			
+    		 			    		 			   		 		
+    		 			<p:column width="50" styleClass="col-center">
+    		 				<div>
+	    		 				<p:menuButton value="" styleClass="menu-cell-buttons" >
+	    		 					<p:menuitem value="Edit Bill" 
+	    		 								icon="#{appIcons.EDIT.icon}" 
+	    		 								actionListener="#{billController.onEdit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		rendered="#{billForm.statusOptions.selectedValue eq statusOption.CURRENT}"
+    		 							   		styleClass="cell-menuitem" />
+	    		 					<p:menuitem value="Inactivate Bill" 
+	    		 								icon="#{appIcons.DELETE.icon}" 
+	    		 								rendered="#{billForm.statusOptions.selectedValue eq statusOption.CURRENT}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{billController.onDelete(rowIndex)}"
+    		 							   		update=":frmBills:bills"
+    		 							   		oncomplete="PF('wdgBills').filter();">
+    		 							<p:confirm header="Inactivate Bill" message="Confirm mark this Bill as inactive?" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+    		 						<p:menuitem value="Bill Details" 
+	    		 								icon="#{appIcons.DETAILS.icon}" 
+	    		 								actionListener="#{billController.onBillDetail(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		rendered="#{billForm.statusOptions.selectedValue eq statusOption.CURRENT}"
+    		 							   		styleClass="cell-menuitem" />
+	    		 					<p:menuitem value="Recover Bill" 
+	    		 								icon="#{appIcons.RECOVER.icon}" 
+	    		 								rendered="#{billForm.statusOptions.selectedValue eq statusOption.DELETED}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{billController.onRecover(rowIndex)}"
+    		 							   		update=":frmBills:bills"
+    		 							   		oncomplete="PF('wdgBills').filter();">
+    		 							   <p:confirm header="Recover Category" message="Confirm recover this Bill?" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+    		 						<p:menuitem value="Pay Bill" icon="#{appIcons.PAYBILL.icon}"
+    		 									rendered="#{billForm.statusOptions.selectedValue eq statusOption.CURRENT}"
+    		 									actionListener="#{billController.onPayBill(rowIndex)}"
+    		 							   		update=":frm-main-dlg"							        			
+    		 							   		styleClass="cell-menuitem" />
+    		 						<p:menuitem value="Bill History" icon="#{appIcons.HISTORY.icon}"
+    		 									actionListener="#{billController.onBillHistory(rowIndex)}"
+    		 							   		update=":frm-main-dlg"							        			
+    		 							   		styleClass="cell-menuitem" />	   		
+							        <p:menuitem value="View Audit" icon="#{appIcons.AUDIT.icon}"
+							        			actionListener="#{billController.openAudit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		styleClass="cell-menuitem" />						        
+							    </p:menuButton>
+							</div>        		 				
+    		 			</p:column>  
+    		 			
+    		 			<p:rowExpansion>
+    		 				<ui:include src="bill_detail_row_expansion.xhtml">
+    		 					<ui:param name="bill" value="#{bill}" />
+    		 				</ui:include>    		 					           				
+		           		</p:rowExpansion>
+           		  		 			    		 			
+    		 		</p:dataTable>
+    		 		<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+    		 			<div style="text-align: center">
+    		 				<p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes button-primary" icon="#{appIcons.OK.icon}"/>
+				        	<p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no button-cancel" icon="#{appIcons.CANCEL.icon}" />
+    		 			</div>				        
+				    </p:confirmDialog>
+    		 	</div>
+    		 </div>	
+    		</p:panel>
+    	</h:form>        	    	   
+    </ui:define>    
+</ui:composition>

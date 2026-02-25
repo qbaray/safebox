@@ -1,0 +1,105 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">
+          	 	     			
+   	<div class="container-fluid visible-xs visible-sm">
+   		<div class="row">
+   			<div class="col-xs-6">
+   				<div class="field-container-v">
+ 					<div class="label">Category</div>
+ 					<div class="field">
+			 			<p:inputText value="#{transaction.transactionDescription.category.category}"
+			 						 readonly="true" />					 												 						
+				 		</div>							 		
+				 	</div>
+   			</div>
+   			<div class="col-xs-6">
+   				<div class="field-container-v">
+ 		<div class="label">Reason</div>
+ 		<div class="field">
+ 			<p:inputText value="#{transaction.reason}"
+ 						 readonly="true" />					 												 						
+ 		</div>							 		
+ 	</div>
+   			</div>
+   		</div> 
+   		<div class="row">
+   			<div class="col-xs-6">
+   				<div class="field-container-v">
+ 		<div class="label">Date</div>
+ 		<div class="field">
+ 			<p:inputText value="#{transaction.transactionDate}"
+ 						 readonly="true">
+ 				<f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />			 
+ 			</p:inputText>					 												 						
+ 		</div>							 		
+ 	</div>
+   			</div>
+   			<div class="col-xs-6">
+   				<div class="field-container-v">
+ 		<div class="label">Floor Balance</div>
+ 		<div class="field">
+ 			<p:inputText value="#{transaction.transFloorBalance}"
+ 						 readonly="true">
+ 				<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			 
+ 			</p:inputText>					 												 						
+ 		</div>							 		
+ 	</div>
+   			</div>
+   		</div>
+   		<div class="row">
+   			<div class="col-xs-6">
+   				<div class="field-container-v">
+			 		<div class="label">Real Balance</div>
+			 		<div class="field">
+ 						<p:inputText value="#{transaction.realBalance}"
+ 						 			 readonly="true">
+ 							<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			 
+ 						</p:inputText>					 												 						
+ 					</div>							 		
+ 				</div>
+   			</div> 
+   			<div class="col-xs-6">
+   				<div class="field-container-v">
+			 		<div class="label"><p:outputLabel value="Available Balance" 
+			 						rendered="#{transactionForm.searchFilter.allowMultiSelection}" 
+			 						style="font-size: 9pt!important"/> </div>
+			 		<div class="field">
+ 						<p:inputText value="#{transaction.availableBalance}"
+ 									 rendered="#{transactionForm.searchFilter.allowMultiSelection}"
+ 						 			 readonly="true">
+ 							<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2" />			 
+ 						</p:inputText>					 												 						
+ 					</div>							 		
+ 				</div>
+   			</div>        			
+   		</div>        		
+   	</div>	
+   	<div class="container-fluid">
+   		<div class="row">
+   			<div class="col-xs-6 col-sm-3">
+   				<div class="field-container-v">
+ 		<div class="label">Conf. Number</div>
+ 		<div class="field">
+ 			<p:inputText value="#{transaction.confNumber}"
+ 						 readonly="true" />					 											 												 					
+ 		</div>							 		
+ 	</div>
+   			</div>
+   		</div>
+   		<div class="row">
+   			<div class="col-xs-12 col-sm-6">
+   				<div class="field-container-v">
+ 		<div class="label">Trans. Notes</div>
+ 		<div class="field">					 		
+ 			<p:inputTextarea value="#{transaction.transNotes}"
+ 						 readonly="true" />					 											 												 					
+ 		</div>							 		
+ 	</div>
+   			</div>
+   		</div>
+   	</div>			        		
+   </ui:composition>
+  

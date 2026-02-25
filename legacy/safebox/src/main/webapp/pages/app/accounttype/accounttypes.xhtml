@@ -1,0 +1,147 @@
+<ui:composition template="/WEB-INF/templates/mainapptemplate.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp">               
+    
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{accountTypeController.initializeForm()}" />		    
+	</f:metadata>
+    
+    <ui:define name="main_app">    	    	   	
+    	<h:form id="frmAccountTypes">    		
+    		<p:panel styleClass="panel-page-container">
+    		 <f:facet name="header">
+    		 	Account Types   		 	
+    		 </f:facet>
+    		 <div>
+    		 	<div class="tool-items-container">
+    		 		<table style="width: 100%;">
+    		 			<tr>  
+    		 				<td class="hidden-xs">
+    		 					<p:inputText id="globalFilter-outside" 					            			
+					            			 placeholder="Serach"
+					            			 onkeyup="onDataTableFilterKeyUp(this, 'frmAccountTypes:accountTypes:globalFilter')" />
+    		 				</td>  		 				
+    		 				<td align="right" style="padding-right: 8px">
+    		 					<commUI:selectoption id="statusOptions"						 									 
+					 								  selectOption="#{accountTypeForm.statusOptions}"
+					 								  width="120px">
+                                				 	         
+									<p:ajax event="change" 
+	 								 		 oncomplete="clearDataTableFilter('frmAccountTypes:statusOptions', 'frmAccountTypes:accountTypes:globalFilter')" 
+	 								 		 listener="#{accountTypeController.refresh}" 
+	 								 		 update=":frmAccountTypes:accountTypes :frmAccountTypes:globalFilter-outside :frmAccountTypes:btnAdd" />		 												 					                              				 	        
+                                				 	         
+					 			</commUI:selectoption>    		 					
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton id="btnAdd" icon="#{appIcons.NEW.icon}"
+    		 						 title="New Account Type"
+    		 						 actionListener="#{accountTypeController.onNew}"
+    		 						 update=":frm-main-dlg"
+    		 						 disabled="#{not accountTypeForm.addEnabled}"
+    		 						 styleClass="tool-item" />
+    		 				</td>
+    		 				<td align="right" width="30">
+    		 					<p:commandButton icon="#{appIcons.REFRESH.icon}"
+    		 						 actionListener="#{accountTypeController.refresh}"
+    		 						 update="accountTypes"
+    		 						 title="Refresh"
+    		 						 styleClass="tool-item" /> 
+    		 				</td>
+    		 			</tr>
+    		 		</table>    		 		 		 							 				
+    		 	</div>
+    		 	<div style="padding-top: 8px ">    		
+    		 		<p:dataTable id="accountTypes"
+    		 					 widgetVar="wdgaccountTypes"
+    		 					  value="#{accountTypeForm.listAccountTypes}"
+    		 					  var="accountType"
+    		 					  selectionMode="single"
+    		 					  selection="#{accountTypeForm.selectedAccountType}"
+    		 					  rowKey="#{accountType.id}"
+    		 					  styleClass="app-datatable"
+    		 					  paginator="true"
+    		 					  paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         		  rowsPerPageTemplate="10,20,40"
+                         		  rows="#{dataTableSettings.STARTROWS.value}"
+    		 					  emptyMessage="No Account Types entered yet"
+    		 					  filteredValue="#{accountTypeForm.filteredAccountTypes}"
+    		 					  rowIndexVar="rowIndex">   
+    		 					  
+    		 			<f:facet name="header">    		
+    		 				<div style="text-align: right; padding-bottom: 4px"> 				
+					            <p:inputText id="globalFilter" 
+					            			 onkeyup="PF('wdgaccountTypes').filter()"
+					            			 placeholder="Serach"
+					            			 style="width: 1px!important;visibility: hidden!important;" />
+				            </div>			 
+				        </f:facet>		   		 					      		 				 
+    		 					      		 	
+    		 			<p:ajax event="filter" ignoreAutoUpdate="true" />		      		 	
+    		 					      		 					 
+    		 			<p:column headerText="Account Type" styleClass="col-default col-width-90"
+    		 					  sortBy="#{accountType.type}"     		 					   					
+    		 					  filterMatchMode="contains"    		 					  
+    		 					  filterBy="#{accountType.type}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{accountType.type}" styleClass="cell-default" />
+    		 			</p:column>
+    		 			
+    		 			<p:column headerText="Credit Line" styleClass="col-center col-width-10"
+    		 					  sortBy="#{accountType.hasLimit?'Yes':'No'}"    		 					 
+    		 					  filterMatchMode="contains"
+    		 					  filterBy="#{accountType.hasLimit?'Yes':'No'}"
+    		 					  filterStyle="display:none; visibility:hidden;">
+    		 				<p:outputLabel value="#{accountType.hasLimit?'Yes':'No'}" styleClass="cell-center" />    		 					
+    		 			</p:column>
+    		 			    		 			   		 		
+    		 			<p:column width="50" styleClass="col-center">
+    		 				<div>
+	    		 				<p:menuButton value="" styleClass="menu-cell-buttons" >
+	    		 					<p:menuitem value="Edit Account Type" 
+	    		 								icon="#{appIcons.EDIT.icon}" 
+	    		 								actionListener="#{accountTypeController.onEdit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		styleClass="cell-menuitem" />
+	    		 					<p:menuitem value="Inactivate Account Type" 
+	    		 								icon="#{appIcons.DELETE.icon}" 
+	    		 								rendered="#{accountTypeForm.statusOptions.selectedValue eq 'CURRENT'}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{accountTypeController.onDelete(rowIndex)}"
+    		 							   		update=":frmAccountTypes:accountTypes"
+    		 							   		oncomplete="PF('wdgaccountTypes').filter();">
+    		 							<p:confirm header="Inactivate Account Type" message="Confirm mark this Account Type as inactive?" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+	    		 					<p:menuitem value="Recover Account Type" 
+	    		 								icon="#{appIcons.RECOVER.icon}" 
+	    		 								rendered="#{accountTypeForm.statusOptions.selectedValue eq 'DELETED'}"
+    		 							   		styleClass="cell-menuitem"
+    		 							   		actionListener="#{accountTypeController.onRecover(rowIndex)}"
+    		 							   		update=":frmAccountTypes:accountTypes"
+    		 							   		oncomplete="PF('wdgaccountTypes').filter();">
+    		 							   <p:confirm header="Recover Category" message="Confirm recover this Account Type?" icon="ui-icon-alert" />
+    		 						</p:menuitem>
+							        <p:menuitem value="View Audit" icon="#{appIcons.AUDIT.icon}"
+							        			actionListener="#{accountTypeController.openAudit(rowIndex)}"
+    		 							   		update=":frm-main-dlg"
+    		 							   		styleClass="cell-menuitem" />						        
+							    </p:menuButton>
+							</div>        		 				
+    		 			</p:column>    		 			    		 			
+    		 		</p:dataTable>
+    		 		<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+    		 			<div style="text-align: center">
+    		 				<p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes button-primary" icon="#{appIcons.OK.icon}"/>
+				        	<p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no button-cancel" icon="#{appIcons.CANCEL.icon}" />
+    		 			</div>				        
+				    </p:confirmDialog>
+    		 	</div>
+    		 </div>	
+    		</p:panel>
+    	</h:form>        	    	   
+    </ui:define>    
+</ui:composition>

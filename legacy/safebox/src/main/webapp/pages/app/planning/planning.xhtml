@@ -1,0 +1,188 @@
+<ui:composition template="/WEB-INF/templates/mainapptemplate.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commUI="http://java.sun.com/jsf/composite/components/ui_comp" >               
+    
+    <f:metadata>			   
+	    <f:event type="preRenderView" listener="#{planningController.initializeForm()}" />		    
+	</f:metadata>
+    
+    <ui:define name="main_app">    	        	   
+    	<h:form id="frmPlanning">    		
+    		<p:panel styleClass="panel-page-container">
+    		 <f:facet name="header">
+    		 	Planning  		 	
+    		 </f:facet>
+    		 <div>
+    		 	<div class="tool-items-container">
+    		 		<table style="width: 100%;">
+    		 			<tr>      	
+    		 				<td align="left">
+    		 					<commUI:selectoption id="listPlannings"						 									 
+					 								  selectOption="#{planningForm.listPlannings}"
+					 								  converter="planningSetupConverter" 							 								  						 								  
+					 								  width = "120px">
+					 				
+					 					<p:ajax event="change" update="@form" listener="#{planningController.refresh}" />					      
+					 								      
+					 				</commUI:selectoption>	
+    		 				</td> 	 				  		 				    		 				
+    		 				<td align="right" width="30">
+    		 					<p:commandButton id="btnCreatePlanning" 
+    		 									 value="Create"
+    		 									 icon="#{appIcons.NEW.icon}"
+    		 						 			 title="Creaae New Planning"
+    		 						 			 actionListener="#{planningController.onCreatePlanning}"
+    		 						 			 oncomplete="if(args.addOk){PF('wdgCreatePlanning').show();}"
+    		 						 			 update="frmCreatePlaning"	    		 						 
+    		 						 			 styleClass="tool-item" />
+    		 				</td>    		 				
+    		 			</tr>
+    		 		</table>    		 		 		 							 				
+    		 	</div>  
+    		 	<div class="container-fluid">
+    		 		<div class="row">
+    		 			<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+    		 				<div class="field-container-v">
+						 		<div class="label">Planning Name</div>
+						 		<div class="field">
+						 			<p:inputText value="#{planningForm.listPlannings.selectedValue.planName}" 
+						 						 readonly="true"/>			 										 							
+						 		</div>							 		
+						 	</div>
+    		 			</div>
+    		 			<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+    		 				<div class="field-container-v">
+						 		<div class="label">From Date</div>
+						 		<div class="field">
+						 			<p:inputText value="#{planningForm.listPlannings.selectedValue.fromDate}" 
+						 						 readonly="true">
+										<f:convertDateTime pattern="MM/dd/yyyy" />						 						 
+									</p:inputText>			 										 							
+						 		</div>							 		
+						 	</div>
+    		 			</div>
+    		 			<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+    		 				<div class="field-container-v">
+						 		<div class="label">To Date</div>
+						 		<div class="field">
+						 			<p:inputText value="#{planningForm.listPlannings.selectedValue.toDate}" 
+						 						 readonly="true">
+										<f:convertDateTime pattern="MM/dd/yyyy" />						 						 
+									</p:inputText>			 										 							
+						 		</div>							 		
+						 	</div>
+    		 			</div>
+    		 			<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+    		 				<div class="field-container-v">
+						 		<div class="label">Available Amount</div>
+						 		<div class="field">
+						 			<p:inputText value="#{planningForm.listPlannings.selectedValue.amount}" 
+						 						 readonly="true" >
+
+										<f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="2"/>						 						 
+						 						 
+									</p:inputText>			 										 							
+						 		</div>							 		
+						 	</div>
+    		 			</div>
+    		 			<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+    		 				<div class="field-container-v">
+						 		<div class="label">Created Date</div>
+						 		<div class="field">
+						 			<p:inputText value="#{planningForm.listPlannings.selectedValue.createdDate}" 
+						 						 readonly="true">
+										<f:convertDateTime pattern="MM/dd/yyyy HH:mm" />						 						 
+									</p:inputText>			 										 							
+						 		</div>							 		
+						 	</div>
+    		 			</div>
+    		 			<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+    		 				<div class="field-container-v">
+						 		<div class="label">Closed</div>
+						 		<div class="field">
+						 			<p:inputText value="#{planningForm.listPlannings.selectedValue.closed?'Yes':'No'}" 
+						 						 readonly="true"/>			 										 							
+						 		</div>							 		
+						 	</div>
+    		 			</div>
+    		 		</div>
+    		 	</div>
+    		 	<div style="padding-top: 8px; padding-left: 8px">
+    		 		<div style="width: 100%; border-bottom: solid 1pt #666666">
+    		 			<p:outputLabel value="Accounts:" style="font-weight: bold" />
+    		 		</div>
+    		 		<div style="padding-top: 8px; border-bottom: solid 1pt #666666">
+    		 			<div class="container-fluid">
+    		 				<div class="row">
+    		 					<ui:repeat var="acc" value="#{planningForm.listPlannings.selectedValue.listAccounts}">
+    		 						<div class="col-xs-6 col-sm-3 col-md-2 col-lg-2" style="padding-bottom: 8px;">
+    		 							<div class="div-display-plan-account-name">
+    		 								<p:outputLabel value="#{acc.account.name}" />
+    		 							</div>	
+    		 						</div>
+    		 					</ui:repeat>
+    		 				</div>
+    		 			</div>
+    		 		</div>
+    		 	</div>
+    		 	<div style="width: 100%; text-align: right; border-bottom: solid 2pt #666666; padding-bottom: 8px; padding-top: 8px">    		 		
+    		 		<p:commandButton value="Close" styleClass="button-primary"
+    		 						icon="#{appIcons.CANCEL.icon}"
+    		 						rendered="#{planningForm.listPlannings!=null and 
+    		 								    planningForm.listPlannings.selectedValue!=null and 
+    		 								    not planningForm.listPlannings.selectedValue.closed}"
+    		 						actionListener="#{planningController.closePlanning}"
+    		 						update="@form" />
+					<p:commandButton value="Edit" styleClass="tool-item"
+    		 						icon="#{appIcons.EDIT.icon}"
+    		 						rendered="#{planningForm.listPlannings!=null and 
+    		 								    planningForm.listPlannings.selectedValue!=null and 
+    		 								    not planningForm.listPlannings.selectedValue.closed}"
+    		 						actionListener="#{planningController.onEditPlanning}"
+    		 						disabled="#{planningSecurity.editDisabled}"
+    		 						oncomplete="if(args.addOk){PF('wdgCreatePlanning').show();}"
+    		 						update="frmCreatePlaning"	    		 					 />    		 						    		 											    		 						
+    		 	</div>
+    		 	
+    		 	<div style="padding-top: 8px">	    		 		    		 	
+	    		 	<ui:include src="planning-overview.html" >
+	    		 		<ui:param name="listPlanningValues" value="#{planningForm.listPlanningValues}" />
+	    		 	</ui:include>  
+	    		 </div>	  		 	    		 	  		 	    		
+    		 </div>	
+    		</p:panel>
+    	</h:form>    
+    	
+    	<h:form id="frmCreatePlaning">
+			<p:dialog id="dlgCreatePlanning"
+					  widgetVar="wdgCreatePlanning"	
+					  header="Create Planning"					  
+					  closeOnEscape="true"					 					  
+					  resizable="false"
+					  responsive="true"
+					  hideEffect="fade"				
+					  width="40%"					
+					  modal="true"
+					  dynamic="true"
+					  onShow="resolveDialogSize(this, 'dlgCreatePlanningContainer');">
+	
+				<p:messages id="dlgCreatePlanningMessages" 														
+							styleClass="dlgMessages" 
+							showDetail="true" 
+							showSummary="false" 
+							autoUpdate="true" 
+							closable="true" 
+							showIcon="false" />
+				
+				<div id="dlgCreatePlanningContainer" style="overflow: auto">
+					<ui:include src="create-planning.xhtml" />
+				</div>				  				
+					  
+			</p:dialog>	
+		</h:form>    	    	   
+    </ui:define>    
+</ui:composition>

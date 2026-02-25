@@ -1,0 +1,261 @@
+.app-datatable{
+	background: #FFFFFF!important;
+	background-color: #FFFFFF!important;
+	border-radius: 4px 4px 4px 4px!important;
+    -moz-border-radius: 4px 4px 4px 9px!important;
+    -webkit-border-radius: 4px 4px 4px 4px!important;
+    width: auto!important;
+}
+
+.app-datatable th{
+	background-color: #032c47!important;
+	background: #032c47!important;
+	color: #FFFFFF!important;	
+	border: 0px!important;	
+	border-radius: 0px 0px 0px 0px!important;
+    -moz-border-radius: 0px 0px 0px 0px!important;
+    -webkit-border-radius: 0px 0px 0px 0px!important;
+	padding-top: 8px!important;
+	padding-bottom: 8px!important;
+		
+}
+
+.row-expansion-table{
+	border: solid 1pt #f66e55!important;	
+	width: 100%;
+}
+
+.row-expansion-table tbody td{
+	border: solid 1pt #f66e55!important;
+	white-space: nowrap;
+}
+
+.row-expansion-table-even-row{
+	border: 0px;
+	background-color: #feefed;
+	white-space: nowrap;
+}
+
+.row-expansion-table-odd-row{
+	border: 0px;
+	background-color: #FFFFFF;
+	white-space: nowrap;
+}
+
+.row-expansion-table th{
+	background-color: #f66e55!important;
+	background: #f66e55!important;
+	color: #FFFFFF!important;
+	white-space: nowrap;
+}
+
+.app-datatable .ui-datatable tr{
+	border: 0px!important;
+	white-space: nowrap;		
+}
+
+.app-datatable .ui-datatable-data tr{
+	
+}
+
+.ui-datatable tr.ui-state-highlight {	
+	background: #f66e55!important;
+	color: #FFFFFF!important;
+	border: 0px!important;
+}
+
+.app-datatable .ui-datatable .ui-datatable-data tr.ui-state-hover{
+	background: #f66e55!important;
+	color: #FFFFFF!important;
+	border: 0px!important;
+}
+
+.cell-center{
+	width: 100%!important;
+	text-align: center!important;
+	font-size: 8pt!important;
+	white-space: nowrap!important;
+}
+
+.cell-right{
+	width: 100%!important;
+	text-align: right!important;
+	font-size: 8pt!important;
+	white-space: nowrap!important;
+}
+
+.cell-default{
+	width: 100%!important;
+	text-align: left!important;
+	font-size: 8pt!important;
+	white-space: nowrap!important;
+}
+
+.col-default{
+	text-align: left!important;
+	font-size: 8pt!important;
+}
+
+.col-center{
+	text-align: center!important;
+	font-size: 8pt!important;
+}
+
+.col-right{
+	text-align: right!important;
+	font-size: 8pt!important;
+}
+
+.col-width-15{
+	width: 15%!important;	
+}
+
+.col-width-10{
+	width: 10%!important;	
+}
+
+.col-width-20{
+	width: 20%!important;	
+}
+
+.col-width-30{
+	width: 30%!important;	
+}
+
+.col-width-40{
+	width: 40%!important;	
+}
+
+
+.col-width-80{
+	width: 80%!important;	
+}
+
+.col-width-90{
+	width: 90%!important;	
+}
+
+.col-width-100{
+	width: 100%!important;	
+}
+
+.menu-cell-buttons .ui-button{
+	height: 18px!important;
+	width: 28px!important;
+}
+
+@media only screen and (max-width: 480px) {
+	.col-width-15{
+		width: 100%!important;
+	}
+	
+	.col-width-10{
+		width: 100%!important;	
+	}
+	
+	.col-width-80{
+		width: 100%!important;	
+	}
+	
+	.col-width-90{
+		width: 100%!important;
+	}
+	
+	.col-width-20{
+		width: 100%!important;	
+	}
+	
+	.col-width-30{
+		width: 100%!important;	
+	}
+	
+	.col-width-40{
+		width: 100%!important;	
+	}
+	
+	.app-datatable .row-expansion-table{
+		border: solid 1pt #f66e55!important;	
+		width: 100%;
+		display: block;
+		overflow: auto;		
+	}		
+	
+	.app-datatable .ui-datatable-data tr{
+		height: 35px!important;		
+	}
+	
+	.cell-menuitem{
+		padding-left: 6px!important;
+		font-size: 10pt!important;
+		white-space: nowrap;
+	}
+	
+	/*.ui-datatable .ui-row-toggler {	
+		background: url("#{resource['images/toggle-expand-16.png']}") !important;
+	}*/
+	
+	/*.ui-datatable .ui-state-highlight .ui-row-toggler {	
+		background: url("#{resource['images/bug-32.png']}") !important;
+	}*/
+	
+	/*.ui-datatable .ui-expanded-row .ui-row-toggler {		
+		background: url("#{resource['images/toggle-collapese-16.png']}") !important;
+	}*/
+	
+	/*.ui-datatable .ui-state-highlight .ui-expanded-row .ui-row-toggler {	
+		background: url("#{resource['images/toggle-expand-16.png']}") !important;
+	}*/
+}
+
+.menu-cell-buttons{
+		
+}
+
+.ui-paginator.ui-paginator-top {
+    border-bottom: 0px none!important;
+    margin-top: -35px!important;
+}
+
+.ui-paginator.ui-paginator-top {
+    border: 0px!important;
+    background: #FFFFFF!important;
+}
+
+
+.ui-datatable .ui-datatable-header {
+    border-bottom: 0px none!important;
+    background: #FFFFFF!important;
+}
+.ui-datatable .ui-datatable-header, .ui-datatable .ui-datatable-footer {
+    text-align: center!important;
+    padding: 4px 10px!important;
+    background: #FFFFFF!important;
+	border: 0px!important;
+}
+
+
+.ui-datatable .ui-paginator, .ui-datatable .ui-paginator {
+    padding: 2px!important;
+    background: #FFFFFF!important;
+    border: 0px!important;
+}
+
+.ui-paginator .ui-paginator-current, .ui-paginator .ui-paginator-rpp-options {
+    margin-left: 1em!important;
+    margin-right: 1em!important;
+    background-image: none!important;
+    font-size: 8pt!important;
+}
+
+.ui-menubutton .ui-button {    
+    margin-right: 12px!important;   
+}
+
+.cell-menuitem{
+	padding-left: 6px!important;
+	white-space: nowrap;
+}
+
+.ui-expanded-row-content{	
+    background: linear-gradient(#FFFFFF, #efefef);
+}

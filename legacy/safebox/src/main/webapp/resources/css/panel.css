@@ -1,0 +1,16 @@
+.ui-panel{            
+    border-radius: 2px 2px 2px 2px!important;
+    -moz-border-radius: 2px 2px 2px 2px!important;
+    -webkit-border-radius: 2px 2px 2px 2px!important;
+    border: 0px!important;
+    margin: 0px!important;
+}
+
+.ui-panel-titlebar{
+	
+}
+
+.ui-panel-content{
+    
+}
+
